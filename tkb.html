@@ -101,8 +101,10 @@ footer{padding:26px 0 40px;color:var(--soft);font-size:14px;text-align:center}
  </div>
  <div class="hang" style="margin-bottom:14px">
   <label class="f" style="width:150px">Tổng số tiết AI mỗi lớp<input type="number" id="tongTiet" min="1" max="70" value="12"></label>
-  <label class="f" style="width:150px">Số tiết AI / tuần<input type="number" id="soTiet" min="1" max="5" value="1"></label>
+  <label class="f" style="width:150px">Số tiết AI / tuần<input type="number" id="soTiet" min="1" max="5" value="2"></label>
   <label class="f" style="width:150px">Số phòng máy<input type="number" id="soPhong" min="1" max="10" value="1"></label>
+  <label style="display:flex;gap:8px;align-items:center;font-weight:700;font-size:14px;max-width:300px"><input type="checkbox" id="lien" checked> Dạy 2 tiết liền nhau trong một buổi</label>
+  <label style="display:flex;gap:8px;align-items:center;font-weight:700;font-size:14px;max-width:300px"><input type="checkbox" id="thuBay"> Có dạy thêm thứ Bảy</label>
   <label style="display:flex;gap:8px;align-items:center;font-weight:700;font-size:14px;max-width:300px"><input type="checkbox" id="chungTin"> Tiết AI học ở phòng máy, dùng chung với tiết Tin học</label>
  </div>
  <p class="bao" id="soTuan" style="margin:0 0 12px"></p>
@@ -148,7 +150,8 @@ const NGAY = ['Hai','Ba','Tư','Năm','Sáu','Bảy'];
 const TEN_BUOI = {S:'sáng', C:'chiều'};
 const TRAI = /^(GDTC|TD|THỂ DỤC|TIN|GDĐP|GD ?ĐP|GIÁO DỤC ĐỊA PHƯƠNG|GDDP)/i;
 let lich = JSON.parse(localStorage.getItem('tkb_lich') || 'null');
-let cfg = JSON.parse(localStorage.getItem('tkb_cfg') || 'null') || {tong:12, soTiet:1, soPhong:1, gv:'', chungTin:false, lop:{}};
+let cfg = JSON.parse(localStorage.getItem('tkb_cfg') || 'null') || {tong:12, soTiet:2, lien:true, soPhong:1, gv:'', chungTin:false, lop:{}};
+if (cfg.lien === undefined) { cfg.lien = true; cfg.soTiet = 2; }
 let xep = JSON.parse(localStorage.getItem('tkb_xep') || '{}');
 let lopDang = null;
 const luu = () => { localStorage.setItem('tkb_cfg', JSON.stringify(cfg)); localStorage.setItem('tkb_xep', JSON.stringify(xep)); };
@@ -240,7 +243,7 @@ function lyDo(l, k, boQuaDu) {
   const ds = xep[l] || [];
   if (ds.includes(k)) return '';
   if (!boQuaDu && ds.length >= cfg.soTiet) return 'Lớp đã đủ ' + cfg.soTiet + ' tiết AI/tuần';
-  if (tietNgay(l, ngay) - (boQuaDu && ds.length >= cfg.soTiet && ds[0].startsWith(ngay + '|') ? 1 : 0) >= 7) return 'Ngày này lớp đã đủ 7 tiết';
+  if (tietNgay(l, ngay) >= 7) return 'Ngày này lớp đã đủ 7 tiết';
   const gv = cfg.lop[l];
   if (!gv) return 'Thầy cô nhập tên ở bước 2';
   {
@@ -259,10 +262,35 @@ function lyDo(l, k, boQuaDu) {
   return '';
 }
 
+const ngayDung = () => lich.ngay.concat(cfg.thuBay && !lich.ngay.includes('Bảy') ? ['Bảy'] : []);
+const lienNhau = () => cfg.lien && cfg.soTiet >= 2;
+const khoi = (k, n) => { const [d, b, t] = k.split('|'); return lienNhau() ? [k, d + '|' + b + '|' + (+t + 1)] : [k]; };
+function thu(l, keys, bo = []) {
+  const goc = xep[l] || [];
+  xep[l] = goc.filter(k => !bo.includes(k));
+  let ly = '';
+  if (xep[l].length + keys.length > cfg.soTiet) ly = 'Lớp đã đủ ' + cfg.soTiet + ' tiết AI/tuần';
+  for (const k of keys) { if (ly) break; ly = lyDo(l, k, true); if (!ly) xep[l].push(k); }
+  xep[l] = goc;
+  return ly;
+}
+function oDat(l, k) {
+  const ds = xep[l] || [], b = k.split('|')[1], t = +k.split('|')[2], n = lich.tiet[b] || 5;
+  const keys = khoi(k), du = ds.length + keys.length > cfg.soTiet;
+  const bo = du ? ds.slice(0, keys.length) : [];
+  const ly1 = thu(l, [k], bo);
+  if (ly1) return {ly: ly1};
+  if (keys.length > 1) {
+    if (t + 1 > n) return {ly: 'Tiết cuối buổi, không còn tiết liền sau'};
+    const ly2 = thu(l, keys, bo);
+    if (ly2) return {ly: 'Tiết ' + (t + 1) + ': ' + ly2};
+  }
+  return {keys, bo, du};
+}
 /* ---------- Vẽ ---------- */
 function veCaiDat() {
   cfg.tong = cfg.tong || 12; $('#tongTiet').value = cfg.tong;
-  $('#soTiet').value = cfg.soTiet; $('#soPhong').value = cfg.soPhong; $('#gvMacDinh').value = cfg.gv; $('#chungTin').checked = cfg.chungTin;
+  $('#soTiet').value = cfg.soTiet; $('#soPhong').value = cfg.soPhong; $('#gvMacDinh').value = cfg.gv; $('#chungTin').checked = cfg.chungTin; $('#lien').checked = cfg.lien; $('#thuBay').checked = !!cfg.thuBay;
   const lops = Object.keys(lich.lop).sort((a, b) => soLop(a).localeCompare(soLop(b)));
   $('#goLop').value = dsAI().join(', ');
   $('#dsLop').innerHTML = lops.map(l => {
@@ -282,26 +310,27 @@ function veLuoi() {
   if (!lopDang) { $('#luoi').innerHTML = ''; $('#ttLop').textContent = ''; return; }
   const l = lopDang, L = lich.lop[l], b = buoiTrai(l), n = lich.tiet[b] || 5;
   $('#ttLop').innerHTML = `Lớp <b>${l}</b> học chính khóa buổi ${TEN_BUOI[L.chinh] || '?'}, nên tiết AI xếp vào <b>buổi ${TEN_BUOI[b]}</b>. Giáo viên: <b>${esc(cfg.lop[l] || 'chưa ghi')}</b>.`;
-  let h = '<table><thead><tr><th scope="col">Tiết</th>' + lich.ngay.map(d => `<th scope="col">Thứ ${d}</th>`).join('') + '</tr></thead><tbody>';
+  let h = '<table><thead><tr><th scope="col">Tiết</th>' + ngayDung().map(d => `<th scope="col">Thứ ${d}</th>`).join('') + '</tr></thead><tbody>';
   for (let t = 1; t <= n; t++) {
     const gio = (lich.gioBuoi || {})[b + t];
     h += `<tr><th scope="row">${t}${gio ? `<br><small class="tt">${esc(gio)}</small>` : ''}</th>`;
-    for (const d of lich.ngay) {
+    for (const d of ngayDung()) {
       const k = d + '|' + b + '|' + t, o = L.o[k];
       if (o) { h += `<td><span class="o cu">${esc(o.mon)}<small>${esc(o.gv)}</small></span></td>`; continue; }
       if ((xep[l] || []).includes(k)) { h += `<td><button class="o ai" data-k="${k}" aria-label="Bỏ tiết AI thứ ${d} tiết ${t}">AI<small>${esc(cfg.lop[l] || '')}</small></button></td>`; continue; }
-      const ly = lyDo(l, k, true), du = (xep[l] || []).length >= cfg.soTiet;
-      if (!ly && du) { h += `<td><button class="o trong" data-k="${k}" data-doi="1" aria-label="Chuyển tiết AI sang thứ ${d} tiết ${t}">Chuyển AI vào đây</button></td>`; continue; }
-      h += ly ? `<td><span class="o cam">${esc(ly)}</span></td>` : `<td><button class="o trong" data-k="${k}" aria-label="Đặt tiết AI thứ ${d} tiết ${t}">+ Đặt AI</button></td>`;
+      const r = oDat(l, k);
+      if (r.ly) { h += `<td><span class="o cam">${esc(r.ly)}</span></td>`; continue; }
+      const nhan = r.du ? 'Chuyển AI vào đây' : r.keys.length > 1 ? `+ Đặt 2 tiết<small>tiết ${t} và ${t + 1}</small>` : '+ Đặt AI';
+      h += `<td><button class="o trong" data-k="${r.keys.join(',')}" data-bo="${r.bo.join(',')}" aria-label="${r.du ? 'Chuyển' : 'Đặt'} tiết AI thứ ${d} tiết ${t}${r.keys.length > 1 ? ' và ' + (t + 1) : ''}">${nhan}</button></td>`;
     }
     h += '</tr>';
   }
-  h += '<tr class="tong"><th scope="row">Cả ngày</th>' + lich.ngay.map(d => { const s = tietNgay(l, d); return `<td class="${s > 7 ? 'vuot' : ''}">${s}/7 tiết</td>`; }).join('') + '</tr></tbody></table>';
+  h += '<tr class="tong"><th scope="row">Cả ngày</th>' + ngayDung().map(d => { const s = tietNgay(l, d); return `<td class="${s > 7 ? 'vuot' : ''}">${s}/7 tiết</td>`; }).join('') + '</tr></tbody></table>';
   $('#luoi').innerHTML = h;
 }
 function veTuan() {
   const tuan = Math.ceil((cfg.tong || 12) / cfg.soTiet);
-  $('#soTuan').textContent = `Mỗi lớp học ${cfg.tong || 12} tiết, ${cfg.soTiet} tiết/tuần, nên học trong ${tuan} tuần. Thời khóa biểu xếp ở đây dùng lặp lại cho ${tuan} tuần đó.`;
+  $('#soTuan').textContent = `Mỗi lớp học ${cfg.tong || 12} tiết, ${cfg.soTiet} tiết/tuần, nên học trong ${tuan} tuần${lienNhau() ? ', mỗi tuần dạy ' + cfg.soTiet + ' tiết liền nhau' : ''}. Thời khóa biểu xếp ở đây dùng lặp lại cho ${tuan} tuần đó.`;
 }
 function veTongHop() {
   veTuan();
@@ -314,7 +343,7 @@ function veTongHop() {
     const lb = ds.filter(l => buoiTrai(l) === b);
     if (!lb.length) continue;
     h += `<h3 style="margin:14px 0 8px">Buổi ${TEN_BUOI[b]}</h3><table><thead><tr><th scope="col">Thứ</th><th scope="col">Tiết</th>${lb.map(l => `<th scope="col">${l}</th>`).join('')}</tr></thead><tbody>`;
-    for (const d of lich.ngay) for (let t = 1; t <= (lich.tiet[b] || 5); t++) {
+    for (const d of ngayDung()) for (let t = 1; t <= (lich.tiet[b] || 5); t++) {
       const k = d + '|' + b + '|' + t;
       h += `<tr>${t === 1 ? `<th scope="row" rowspan="${lich.tiet[b] || 5}">${d}</th>` : ''}<td>${t}</td>` + lb.map(l => {
         if ((xep[l] || []).includes(k)) return `<td style="background:var(--ai);color:#fff;font-weight:800">AI<br><small>${esc(cfg.lop[l] || '')}</small></td>`;
@@ -351,37 +380,59 @@ $('#khuCaiDat').addEventListener('change', e => {
   if (t.id === 'soPhong') cfg.soPhong = Math.max(1, +t.value || 1);
   if (t.id === 'gvMacDinh') { cfg.gv = chuan(t.value); for (const l in cfg.lop) cfg.lop[l] = cfg.gv; }
   if (t.id === 'chungTin') cfg.chungTin = t.checked;
+  if (t.id === 'thuBay') { cfg.thuBay = t.checked; if (!t.checked) for (const l in xep) xep[l] = xep[l].filter(k => !k.startsWith('Bảy|')); }
+  if (t.id === 'lien') { cfg.lien = t.checked; xep = {}; bao('Đã đổi cách xếp, thầy cô xếp lại tiết AI nhé.'); }
   veLai();
 });
 $('#tabLop').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) { lopDang = b.dataset.tab; veTab(); veLuoi(); } });
 $('#luoi').addEventListener('click', e => {
   const b = e.target.closest('button[data-k]'); if (!b) return;
-  const k = b.dataset.k, ds = xep[lopDang] = xep[lopDang] || [];
-  if (ds.includes(k)) { ds.splice(ds.indexOf(k), 1); bao('Đã bỏ tiết AI.'); }
-  else if (b.dataset.doi) { const ly = lyDo(lopDang, k, true); if (ly) { bao(ly); return; } ds.shift(); ds.push(k); const [d, , t] = k.split('|'); bao(`Đã chuyển AI lớp ${lopDang} sang thứ ${d}, tiết ${t}.`); }
-  else { const ly = lyDo(lopDang, k); if (ly) { bao(ly); return; } ds.push(k); const [d, , t] = k.split('|'); bao(`Đã đặt AI lớp ${lopDang}: thứ ${d}, tiết ${t}.`); }
+  const keys = b.dataset.k.split(','), ds = xep[lopDang] = xep[lopDang] || [];
+  if (ds.includes(keys[0])) {
+    const d = keys[0].split('|')[0];
+    xep[lopDang] = lienNhau() ? ds.filter(x => !x.startsWith(d + '|')) : ds.filter(x => x !== keys[0]);
+    bao('Đã bỏ tiết AI.');
+  } else {
+    const bo = b.dataset.bo ? b.dataset.bo.split(',') : [];
+    const ly = thu(lopDang, keys, bo); if (ly) { bao(ly); return; }
+    xep[lopDang] = ds.filter(x => !bo.includes(x)).concat(keys);
+    const [d, , t] = keys[0].split('|');
+    bao(`Đã ${bo.length ? 'chuyển' : 'đặt'} AI lớp ${lopDang}: thứ ${d}, tiết ${keys.map(k => k.split('|')[2]).join(' và ')}.`);
+  }
   veLai();
 });
 $('#xoaLop').addEventListener('click', () => { if (lopDang) { delete xep[lopDang]; veLai(); bao('Đã bỏ tiết AI lớp ' + lopDang + '.'); } });
 $('#xoaHet').addEventListener('click', () => { if (confirm('Bỏ hết tiết AI đã đặt của mọi lớp?')) { xep = {}; veLai(); } });
 $('#tuXep').addEventListener('click', () => {
-  const thieu = [];
+  const thieu = [], tach = [];
   for (const l of dsAI()) {
-    const ds = xep[l] = xep[l] || [], b = buoiTrai(l);
-    while (ds.length < cfg.soTiet) {
-      const oThu = [];
-      for (const d of lich.ngay) for (let t = 1; t <= (lich.tiet[b] || 5); t++) {
+    xep[l] = xep[l] || []; const b = buoiTrai(l);
+    while (xep[l].length < cfg.soTiet) {
+      const ds = xep[l], con = cfg.soTiet - ds.length, oThu = [];
+      for (const d of ngayDung()) for (let t = 1; t <= (lich.tiet[b] || 5); t++) {
         const k = d + '|' + b + '|' + t;
-        if (lyDo(l, k)) continue;
+        let keys = khoi(k);
+        if (keys.length > con) keys = [k];
+        if (keys.length > 1 && t + 1 > (lich.tiet[b] || 5)) continue;
+        if (thu(l, keys)) continue;
         const cungNgay = ds.some(x => x.startsWith(d + '|')) ? 10 : 0;
-        oThu.push([cungNgay + tietNgay(l, d) * 0.5 + (t === 1 ? 0.3 : 0), k]);
+        oThu.push([cungNgay + tietNgay(l, d) * 0.5 + (t === 1 ? 0.3 : 0), keys]);
+      }
+      if (!oThu.length && lienNhau()) {
+        for (const d of ngayDung()) for (let t = 1; t <= (lich.tiet[b] || 5); t++) {
+          const k = d + '|' + b + '|' + t;
+          if (thu(l, [k])) continue;
+          oThu.push([(ds.some(x => x.startsWith(d + '|')) ? 10 : 0) + tietNgay(l, d) * 0.5, [k]]);
+        }
+        if (oThu.length && !tach.includes(l)) tach.push(l);
       }
       if (!oThu.length) { thieu.push(l); break; }
-      oThu.sort((a, b) => a[0] - b[0]); ds.push(oThu[0][1]);
+      oThu.sort((a, b) => a[0] - b[0]); xep[l] = ds.concat(oThu[0][1]);
     }
   }
   veLai();
-  $('#baoXep').innerHTML = thieu.length ? `<p class="bao">Không còn ô hợp lệ cho lớp: ${thieu.join(', ')}. Thầy thử tăng số phòng máy hoặc đổi giáo viên.</p>` : '';
+  $('#baoXep').innerHTML = thieu.length ? `<p class="bao">Không còn ô hợp lệ cho lớp: ${thieu.join(', ')}. Các ngày còn lại lớp đã đủ 7 tiết hoặc thầy cô đang bận dạy lớp khác.</p>` : '';
+  if (tach.length) $('#baoXep').innerHTML += `<p class="bao">Lớp ${tach.join(', ')} không còn chỗ cho 2 tiết liền nhau (các ngày đã có 6 tiết, thêm 2 tiết sẽ quá 7 tiết, hoặc thầy cô đang bận), nên em xếp 2 tiết ở 2 ngày khác nhau. Vẫn đủ 12 tiết trong 6 tuần.</p>`;
   bao(thieu.length ? 'Đã xếp xong, còn ' + thieu.length + ' lớp thiếu tiết.' : 'Đã tự xếp xong tất cả lớp.');
 });
 $('#taiExcel').addEventListener('click', () => {
@@ -389,7 +440,7 @@ $('#taiExcel').addEventListener('click', () => {
   for (const b of ['S', 'C']) {
     const lb = ds.filter(l => buoiTrai(l) === b); if (!lb.length) continue;
     const aoa = [['TRƯỜNG TH&THCS ĐA PHƯỚC'], ['THỜI KHÓA BIỂU TRÁI BUỔI MÔN GIÁO DỤC AI – BUỔI ' + TEN_BUOI[b].toUpperCase()], ['Giáo viên: ' + (cfg.gv || '') + ' · Mỗi lớp ' + (cfg.tong || 12) + ' tiết, ' + cfg.soTiet + ' tiết/tuần, học ' + Math.ceil((cfg.tong || 12) / cfg.soTiet) + ' tuần'], [], ['Thứ', 'Tiết', 'Thời gian', ...lb]];
-    for (const d of lich.ngay) for (let t = 1; t <= (lich.tiet[b] || 5); t++) {
+    for (const d of ngayDung()) for (let t = 1; t <= (lich.tiet[b] || 5); t++) {
       const k = d + '|' + b + '|' + t;
       aoa.push([t === 1 ? d : '', t, (lich.gioBuoi || {})[b + t] || '', ...lb.map(l => (xep[l] || []).includes(k) ? 'AI – ' + (cfg.lop[l] || '') : (lich.lop[l].o[k] ? lich.lop[l].o[k].mon + ' – ' + lich.lop[l].o[k].gv : ''))]);
     }
