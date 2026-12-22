@@ -104,7 +104,6 @@ footer{padding:26px 0 40px;color:var(--soft);font-size:14px;text-align:center}
   <label class="f" style="width:150px">Số tiết AI / tuần<input type="number" id="soTiet" min="1" max="5" value="2"></label>
   <label class="f" style="width:150px">Số phòng máy<input type="number" id="soPhong" min="1" max="10" value="1"></label>
   <label style="display:flex;gap:8px;align-items:center;font-weight:700;font-size:14px;max-width:300px"><input type="checkbox" id="lien" checked> Dạy 2 tiết liền nhau trong một buổi</label>
-  <label style="display:flex;gap:8px;align-items:center;font-weight:700;font-size:14px;max-width:300px"><input type="checkbox" id="thuBay"> Có dạy thêm thứ Bảy</label>
   <label style="display:flex;gap:8px;align-items:center;font-weight:700;font-size:14px;max-width:300px"><input type="checkbox" id="chungTin"> Tiết AI học ở phòng máy, dùng chung với tiết Tin học</label>
  </div>
  <p class="bao" id="soTuan" style="margin:0 0 12px"></p>
@@ -262,7 +261,8 @@ function lyDo(l, k, boQuaDu) {
   return '';
 }
 
-const ngayDung = () => lich.ngay.concat(cfg.thuBay && !lich.ngay.includes('Bảy') ? ['Bảy'] : []);
+const ngayDung = () => lich.ngay.filter(d => d !== 'Bảy');
+for (const l in xep) xep[l] = xep[l].filter(k => !k.startsWith('Bảy|')); delete cfg.thuBay;
 const lienNhau = () => cfg.lien && cfg.soTiet >= 2;
 const khoi = (k, n) => { const [d, b, t] = k.split('|'); return lienNhau() ? [k, d + '|' + b + '|' + (+t + 1)] : [k]; };
 function thu(l, keys, bo = []) {
@@ -290,7 +290,7 @@ function oDat(l, k) {
 /* ---------- Vẽ ---------- */
 function veCaiDat() {
   cfg.tong = cfg.tong || 12; $('#tongTiet').value = cfg.tong;
-  $('#soTiet').value = cfg.soTiet; $('#soPhong').value = cfg.soPhong; $('#gvMacDinh').value = cfg.gv; $('#chungTin').checked = cfg.chungTin; $('#lien').checked = cfg.lien; $('#thuBay').checked = !!cfg.thuBay;
+  $('#soTiet').value = cfg.soTiet; $('#soPhong').value = cfg.soPhong; $('#gvMacDinh').value = cfg.gv; $('#chungTin').checked = cfg.chungTin; $('#lien').checked = cfg.lien;
   const lops = Object.keys(lich.lop).sort((a, b) => soLop(a).localeCompare(soLop(b)));
   $('#goLop').value = dsAI().join(', ');
   $('#dsLop').innerHTML = lops.map(l => {
@@ -380,7 +380,6 @@ $('#khuCaiDat').addEventListener('change', e => {
   if (t.id === 'soPhong') cfg.soPhong = Math.max(1, +t.value || 1);
   if (t.id === 'gvMacDinh') { cfg.gv = chuan(t.value); for (const l in cfg.lop) cfg.lop[l] = cfg.gv; }
   if (t.id === 'chungTin') cfg.chungTin = t.checked;
-  if (t.id === 'thuBay') { cfg.thuBay = t.checked; if (!t.checked) for (const l in xep) xep[l] = xep[l].filter(k => !k.startsWith('Bảy|')); }
   if (t.id === 'lien') { cfg.lien = t.checked; xep = {}; bao('Đã đổi cách xếp, thầy cô xếp lại tiết AI nhé.'); }
   veLai();
 });
