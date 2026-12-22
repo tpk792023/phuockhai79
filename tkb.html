@@ -103,6 +103,8 @@ footer{padding:26px 0 40px;color:var(--soft);font-size:14px;text-align:center}
   <label class="f" style="width:150px">Tổng số tiết AI mỗi lớp<input type="number" id="tongTiet" min="1" max="70" value="12"></label>
   <label class="f" style="width:150px">Số tiết AI / tuần<input type="number" id="soTiet" min="1" max="5" value="2"></label>
   <label class="f" style="width:150px">Số phòng máy<input type="number" id="soPhong" min="1" max="10" value="1"></label>
+  <label style="display:flex;gap:8px;align-items:center;font-weight:700;font-size:14px;max-width:300px"><input type="checkbox" id="lanLuot" checked> Học lần lượt từng lớp (mỗi lớp một đợt, dùng chung các ô trống)</label>
+  <label class="f" style="width:190px">Ngày bắt đầu đợt 1<input type="date" id="batDau"></label>
   <label style="display:flex;gap:8px;align-items:center;font-weight:700;font-size:14px;max-width:300px"><input type="checkbox" id="lien" checked> Dạy 2 tiết liền nhau trong một buổi</label>
   <label style="display:flex;gap:8px;align-items:center;font-weight:700;font-size:14px;max-width:300px"><input type="checkbox" id="chungTin" checked> Né giờ Tin học của các lớp để có phòng máy dạy AI</label>
  </div>
@@ -168,6 +170,8 @@ const TRAI = /^(GDTC|TD|THỂ DỤC|TIN|GDĐP|GD ?ĐP|GIÁO DỤC ĐỊA PHƯƠN
 let lich = JSON.parse(localStorage.getItem('tkb_lich') || 'null');
 let cfg = JSON.parse(localStorage.getItem('tkb_cfg') || 'null') || {tong:12, soTiet:2, lien:true, soPhong:1, gv:'', chungTin:true, lop:{}};
 if (!cfg.phongV2) { cfg.chungTin = true; cfg.phongV2 = 1; }
+if (cfg.lanLuot === undefined) { cfg.lanLuot = true; cfg.dot = {}; }
+cfg.dot = cfg.dot || {};
 if (cfg.lien === undefined) { cfg.lien = true; cfg.soTiet = 2; }
 let xep = JSON.parse(localStorage.getItem('tkb_xep') || '{}');
 let lopDang = null;
@@ -254,6 +258,16 @@ function tietNgay(l, ngay) {
   const L = lich.lop[l];
   return Object.keys(L.o).filter(k => k.startsWith(ngay + '|')).length + (xep[l] || []).filter(k => k.startsWith(ngay + '|')).length;
 }
+const soTuan = () => Math.ceil((cfg.tong || 12) / cfg.soTiet);
+const dotCua = l => cfg.lanLuot ? (cfg.dot[l] || 1) : 1;
+const cungDot = (a, b) => dotCua(a) === dotCua(b);
+function nhanDot(d, w, batDau) {
+  const a = (d - 1) * w + 1, b = d * w;
+  let t = `Đợt ${d}: tuần ${a}–${b}`;
+  if (batDau) { const st = new Date(batDau + 'T00:00:00'); const f = n => { const x = new Date(st); x.setDate(x.getDate() + n); return String(x.getDate()).padStart(2, '0') + '/' + String(x.getMonth() + 1).padStart(2, '0'); }; t += ` (${f((a - 1) * 7)} – ${f((b - 1) * 7 + 4)})`; }
+  return t;
+}
+const tenDot = l => cfg.lanLuot ? nhanDot(dotCua(l), soTuan(), cfg.batDau) : '';
 function lyDo(l, k, boQuaDu) {
   const L = lich.lop[l], [ngay] = k.split('|');
   if (L.o[k]) return 'Trùng ' + L.o[k].mon;
@@ -270,12 +284,12 @@ function lyDo(l, k, boQuaDu) {
     for (const [x, X] of Object.entries(lich.lop)) {
       const o = X.o[k];
       if (o && cungGV(o.gv, gv)) return gv + ' đang dạy ' + o.mon + ' lớp ' + x;
-      if (x !== l && (xep[x] || []).includes(k) && cungGV(cfg.lop[x], gv)) return gv + ' đang dạy AI lớp ' + x;
+      if (x !== l && cungDot(x, l) && (xep[x] || []).includes(k) && cungGV(cfg.lop[x], gv)) return gv + ' đang dạy AI lớp ' + x;
     }
   }
   let phong = 0;
   for (const [x, X] of Object.entries(lich.lop)) {
-    if ((xep[x] || []).includes(k)) phong++;
+    if ((xep[x] || []).includes(k) && cungDot(x, l)) phong++;
     else if (cfg.chungTin && X.o[k] && /^tin/i.test(X.o[k].mon)) phong++;
   }
   if (phong >= cfg.soPhong) { const x = Object.entries(lich.lop).find(([, X]) => X.o[k] && /^tin/i.test(X.o[k].mon)); return x ? 'Phòng máy: lớp ' + x[0] + ' học Tin' : 'Phòng máy đã có lớp AI'; }
@@ -311,7 +325,7 @@ function oDat(l, k) {
 /* ---------- Vẽ ---------- */
 function veCaiDat() {
   cfg.tong = cfg.tong || 12; $('#tongTiet').value = cfg.tong;
-  $('#soTiet').value = cfg.soTiet; $('#soPhong').value = cfg.soPhong; $('#gvMacDinh').value = cfg.gv; $('#chungTin').checked = cfg.chungTin; $('#lien').checked = cfg.lien;
+  $('#soTiet').value = cfg.soTiet; $('#soPhong').value = cfg.soPhong; $('#gvMacDinh').value = cfg.gv; $('#chungTin').checked = cfg.chungTin; $('#lanLuot').checked = cfg.lanLuot; $('#batDau').value = cfg.batDau || ''; $('#lien').checked = cfg.lien;
   const lops = Object.keys(lich.lop).sort((a, b) => soLop(a).localeCompare(soLop(b)));
   $('#goLop').value = dsAI().join(', ');
   $('#dsLop').innerHTML = lops.map(l => {
@@ -324,13 +338,13 @@ function veTab() {
   if (!ds.includes(lopDang)) lopDang = ds[0] || null;
   $('#tabLop').innerHTML = ds.map(l => {
     const n = (xep[l] || []).length;
-    return `<button class="tab" data-tab="${l}" aria-pressed="${l === lopDang}">${l} · ${n}/${cfg.soTiet}</button>`;
+    return `<button class="tab" data-tab="${l}" aria-pressed="${l === lopDang}">${l}${cfg.lanLuot ? ' · Đợt ' + dotCua(l) : ''} · ${n}/${cfg.soTiet}</button>`;
   }).join('') || '<span class="tt">Thầy đánh dấu ít nhất một lớp ở bước 2.</span>';
 }
 function veLuoi() {
   if (!lopDang) { $('#luoi').innerHTML = ''; $('#ttLop').textContent = ''; return; }
   const l = lopDang, L = lich.lop[l], b = buoiTrai(l), n = lich.tiet[b] || 5;
-  $('#ttLop').innerHTML = `Lớp <b>${l}</b> học chính khóa buổi ${TEN_BUOI[L.chinh] || '?'}, nên tiết AI xếp vào <b>buổi ${TEN_BUOI[b]}</b>. Giáo viên: <b>${esc(cfg.lop[l] || 'chưa ghi')}</b>.`;
+  $('#ttLop').innerHTML = `Lớp <b>${l}</b> học chính khóa buổi ${TEN_BUOI[L.chinh] || '?'}, nên tiết AI xếp vào <b>buổi ${TEN_BUOI[b]}</b>. Giáo viên: <b>${esc(cfg.lop[l] || 'chưa ghi')}</b>.` + (cfg.lanLuot ? ` <label style="font-weight:800;margin-left:8px">Học ở đợt <input type="number" id="dotLop" min="1" max="20" value="${dotCua(l)}" style="width:70px;padding:4px 8px"></label> <span class="tt">${tenDot(l)}</span>` : '');
   let h = '<table><thead><tr><th scope="col">Tiết</th>' + ngayDung().map(d => `<th scope="col">Thứ ${d}</th>`).join('') + '</tr></thead><tbody>';
   for (let t = 1; t <= n; t++) {
     const gio = (lich.gioBuoi || {})[b + t];
@@ -351,19 +365,19 @@ function veLuoi() {
 }
 function veTuan() {
   const tuan = Math.ceil((cfg.tong || 12) / cfg.soTiet);
-  $('#soTuan').textContent = `Mỗi lớp học ${cfg.tong || 12} tiết, ${cfg.soTiet} tiết/tuần, nên học trong ${tuan} tuần${lienNhau() ? ', mỗi tuần dạy ' + cfg.soTiet + ' tiết liền nhau' : ''}. Thời khóa biểu xếp ở đây dùng lặp lại cho ${tuan} tuần đó.`;
+  $('#soTuan').textContent = `Mỗi lớp học ${cfg.tong || 12} tiết, ${cfg.soTiet} tiết/tuần, nên mỗi lớp học trong ${tuan} tuần${cfg.lanLuot ? ' (mỗi lớp một đợt, học lần lượt)' : ''}${lienNhau() ? ', mỗi tuần dạy ' + cfg.soTiet + ' tiết liền nhau' : ''}. Thời khóa biểu xếp ở đây dùng lặp lại cho ${tuan} tuần đó.`;
 }
 function veTongHop() {
   veTuan();
   const ds = dsAI();
   const daXep = ds.reduce((s, l) => s + (xep[l] || []).length, 0);
   $('#tdIn').textContent = 'Thời khóa biểu trái buổi môn AI' + (cfg.gv ? ' – ' + cfg.gv : '');
-  $('#ttIn').textContent = `Mỗi tuần ${daXep}/${ds.length * cfg.soTiet} tiết · học ${Math.ceil((cfg.tong || 12) / cfg.soTiet)} tuần (${cfg.tong || 12} tiết/lớp) · ${ds.length} lớp · Thời khóa biểu gốc: ${lich.ten || ''}`;
+  $('#ttIn').textContent = (cfg.lanLuot ? `Học lần lượt ${Math.max(0, ...ds.map(dotCua))} đợt, mỗi đợt ${soTuan()} tuần · ` : '') + `Mỗi tuần ${daXep}/${ds.length * cfg.soTiet} tiết · học ${Math.ceil((cfg.tong || 12) / cfg.soTiet)} tuần (${cfg.tong || 12} tiết/lớp) · ${ds.length} lớp · Thời khóa biểu gốc: ${lich.ten || ''}`;
   let h = '';
   for (const b of ['S', 'C']) {
     const lb = ds.filter(l => buoiTrai(l) === b);
     if (!lb.length) continue;
-    h += `<h3 style="margin:14px 0 8px">Buổi ${TEN_BUOI[b]}</h3><table><thead><tr><th scope="col">Thứ</th><th scope="col">Tiết</th>${lb.map(l => `<th scope="col">${l}</th>`).join('')}</tr></thead><tbody>`;
+    h += `<h3 style="margin:14px 0 8px">Buổi ${TEN_BUOI[b]}</h3><table><thead><tr><th scope="col">Thứ</th><th scope="col">Tiết</th>${lb.map(l => `<th scope="col">${l}${cfg.lanLuot ? `<br><small>${tenDot(l)}</small>` : ''}</th>`).join('')}</tr></thead><tbody>`;
     for (const d of ngayDung()) for (let t = 1; t <= (lich.tiet[b] || 5); t++) {
       const k = d + '|' + b + '|' + t;
       h += `<tr>${t === 1 ? `<th scope="row" rowspan="${lich.tiet[b] || 5}">${d}</th>` : ''}<td>${t}</td>` + lb.map(l => {
@@ -401,8 +415,16 @@ $('#khuCaiDat').addEventListener('change', e => {
   if (t.id === 'soPhong') cfg.soPhong = Math.max(1, +t.value || 1);
   if (t.id === 'gvMacDinh') { cfg.gv = chuan(t.value); for (const l in cfg.lop) cfg.lop[l] = cfg.gv; }
   if (t.id === 'chungTin') cfg.chungTin = t.checked;
+  if (t.id === 'lanLuot') cfg.lanLuot = t.checked;
+  if (t.id === 'batDau') cfg.batDau = t.value;
   if (t.id === 'lien') { cfg.lien = t.checked; xep = {}; bao('Đã đổi cách xếp, thầy cô xếp lại tiết AI nhé.'); }
   veLai();
+});
+$('#khuXep').addEventListener('change', e => {
+  if (e.target.id !== 'dotLop' || !lopDang) return;
+  cfg.dot[lopDang] = Math.max(1, +e.target.value || 1);
+  const bo = (xep[lopDang] || []).filter(k => lyDo(lopDang, k, true) && !(xep[lopDang] || []).includes(k));
+  veLai(); bao('Lớp ' + lopDang + ' học ở đợt ' + cfg.dot[lopDang] + '.');
 });
 $('#tabLop').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) { lopDang = b.dataset.tab; veTab(); veLuoi(); } });
 $('#luoi').addEventListener('click', e => {
@@ -423,43 +445,55 @@ $('#luoi').addEventListener('click', e => {
 });
 $('#xoaLop').addEventListener('click', () => { if (lopDang) { delete xep[lopDang]; veLai(); bao('Đã bỏ tiết AI lớp ' + lopDang + '.'); } });
 $('#xoaHet').addEventListener('click', () => { if (confirm('Bỏ hết tiết AI đã đặt của mọi lớp?')) { xep = {}; veLai(); } });
-$('#tuXep').addEventListener('click', () => {
-  const thieu = [], tach = [];
-  for (const l of dsAI()) {
-    xep[l] = xep[l] || []; const b = buoiTrai(l);
-    while (xep[l].length < cfg.soTiet) {
-      const ds = xep[l], con = cfg.soTiet - ds.length, oThu = [];
+function xepLop(l) {
+  const b = buoiTrai(l); let tach = false;
+  while (xep[l].length < cfg.soTiet) {
+    const ds = xep[l], con = cfg.soTiet - ds.length, oThu = [];
+    for (const d of ngayDung()) for (let t = 1; t <= (lich.tiet[b] || 5); t++) {
+      const k = d + '|' + b + '|' + t;
+      let keys = khoi(k);
+      if (keys.length > con) keys = [k];
+      if (keys.length > 1 && t + 1 > (lich.tiet[b] || 5)) continue;
+      if (thu(l, keys)) continue;
+      oThu.push([(ds.some(x => x.startsWith(d + '|')) ? 10 : 0) + tietNgay(l, d) * 0.5, keys]);
+    }
+    if (!oThu.length && lienNhau()) {
       for (const d of ngayDung()) for (let t = 1; t <= (lich.tiet[b] || 5); t++) {
         const k = d + '|' + b + '|' + t;
-        let keys = khoi(k);
-        if (keys.length > con) keys = [k];
-        if (keys.length > 1 && t + 1 > (lich.tiet[b] || 5)) continue;
-        if (thu(l, keys)) continue;
-        const cungNgay = ds.some(x => x.startsWith(d + '|')) ? 10 : 0;
-        oThu.push([cungNgay + tietNgay(l, d) * 0.5 + (t === 1 ? 0.3 : 0), keys]);
+        if (thu(l, [k])) continue;
+        oThu.push([(ds.some(x => x.startsWith(d + '|')) ? 10 : 0) + tietNgay(l, d) * 0.5, [k]]);
       }
-      if (!oThu.length && lienNhau()) {
-        for (const d of ngayDung()) for (let t = 1; t <= (lich.tiet[b] || 5); t++) {
-          const k = d + '|' + b + '|' + t;
-          if (thu(l, [k])) continue;
-          oThu.push([(ds.some(x => x.startsWith(d + '|')) ? 10 : 0) + tietNgay(l, d) * 0.5, [k]]);
-        }
-        if (oThu.length && !tach.includes(l)) tach.push(l);
-      }
-      if (!oThu.length) { thieu.push(l); break; }
-      oThu.sort((a, b) => a[0] - b[0]); xep[l] = ds.concat(oThu[0][1]);
+      if (oThu.length) tach = true;
     }
+    if (!oThu.length) return {du: false, tach};
+    oThu.sort((a, c) => a[0] - c[0]); xep[l] = ds.concat(oThu[0][1]);
+  }
+  return {du: true, tach};
+}
+$('#tuXep').addEventListener('click', () => {
+  const thieu = [], tach = [], ds = dsAI();
+  for (const l of ds) xep[l] = [];
+  for (const l of ds) {
+    let kq;
+    if (cfg.lanLuot) {
+      for (let d = 1; d <= ds.length; d++) { cfg.dot[l] = d; xep[l] = []; kq = xepLop(l); if (kq.du) break; }
+      if (!kq.du) { cfg.dot[l] = 1; xep[l] = []; kq = xepLop(l); }
+    } else kq = xepLop(l);
+    if (!kq.du) thieu.push(l);
+    if (kq.tach) tach.push(l);
   }
   veLai();
-  $('#baoXep').innerHTML = thieu.length ? `<p class="bao">Không còn ô hợp lệ cho lớp: ${thieu.join(', ')}. Các ngày còn lại lớp đã đủ 7 tiết hoặc thầy cô đang bận dạy lớp khác.</p>` : '';
-  if (tach.length) $('#baoXep').innerHTML += `<p class="bao">Lớp ${tach.join(', ')} không còn chỗ cho 2 tiết liền nhau (các ngày đã có 6 tiết, thêm 2 tiết sẽ quá 7 tiết, hoặc thầy cô đang bận), nên em xếp 2 tiết ở 2 ngày khác nhau. Vẫn đủ 12 tiết trong 6 tuần.</p>`;
+  let h = thieu.length ? `<p class="bao">Không đủ ô hợp lệ cho lớp: ${thieu.join(', ')}. Các ô còn lại vướng 7 tiết/ngày, giờ Tin học hoặc thầy cô đang bận dạy lớp khác.</p>` : '';
+  if (tach.length) h += `<p class="bao">Lớp ${tach.join(', ')} không còn chỗ cho 2 tiết liền nhau, nên em xếp 2 tiết ở 2 ngày khác nhau.</p>`;
+  if (cfg.lanLuot) h += `<p class="bao">Học lần lượt: ${ds.map(l => l + ' – ' + tenDot(l)).join('; ')}.</p>`;
+  $('#baoXep').innerHTML = h;
   bao(thieu.length ? 'Đã xếp xong, còn ' + thieu.length + ' lớp thiếu tiết.' : 'Đã tự xếp xong tất cả lớp.');
 });
 $('#taiExcel').addEventListener('click', () => {
   const ds = dsAI(), wb = XLSX.utils.book_new();
   for (const b of ['S', 'C']) {
     const lb = ds.filter(l => buoiTrai(l) === b); if (!lb.length) continue;
-    const aoa = [['TRƯỜNG TH&THCS ĐA PHƯỚC'], ['THỜI KHÓA BIỂU TRÁI BUỔI MÔN GIÁO DỤC AI – BUỔI ' + TEN_BUOI[b].toUpperCase()], ['Giáo viên: ' + (cfg.gv || '') + ' · Mỗi lớp ' + (cfg.tong || 12) + ' tiết, ' + cfg.soTiet + ' tiết/tuần, học ' + Math.ceil((cfg.tong || 12) / cfg.soTiet) + ' tuần'], [], ['Thứ', 'Tiết', 'Thời gian', ...lb]];
+    const aoa = [['TRƯỜNG TH&THCS ĐA PHƯỚC'], ['THỜI KHÓA BIỂU TRÁI BUỔI MÔN GIÁO DỤC AI – BUỔI ' + TEN_BUOI[b].toUpperCase()], ['Giáo viên: ' + (cfg.gv || '') + (cfg.lanLuot ? ' · Học lần lượt từng lớp' : '') + ' · Mỗi lớp ' + (cfg.tong || 12) + ' tiết, ' + cfg.soTiet + ' tiết/tuần, học ' + Math.ceil((cfg.tong || 12) / cfg.soTiet) + ' tuần'], [], ['Thứ', 'Tiết', 'Thời gian', ...lb.map(l => cfg.lanLuot ? l + ' (' + tenDot(l) + ')' : l)]];
     for (const d of ngayDung()) for (let t = 1; t <= (lich.tiet[b] || 5); t++) {
       const k = d + '|' + b + '|' + t;
       aoa.push([t === 1 ? d : '', t, (lich.gioBuoi || {})[b + t] || '', ...lb.map(l => (xep[l] || []).includes(k) ? 'AI – ' + (cfg.lop[l] || '') : (lich.lop[l].o[k] ? lich.lop[l].o[k].mon + ' – ' + lich.lop[l].o[k].gv : ''))]);
@@ -479,7 +513,8 @@ async function gui(xoa) {
   if (ma.length < 4) { bao('Mã phải có ít nhất 4 số hoặc chữ.'); $('#maGui').focus(); return; }
   if (!xoa && !dsAI().some(l => (xep[l] || []).length)) { bao('Chưa có tiết AI nào để đưa lên.'); return; }
   if (xoa && !confirm('Gỡ thời khóa biểu của ' + cfg.gv + ' khỏi trang?')) return;
-  const data = {gv: cfg.gv, ma, xoa: !!xoa, soTiet: cfg.soTiet, tong: cfg.tong || 12, xep: {}};
+  const data = {gv: cfg.gv, ma, xoa: !!xoa, soTiet: cfg.soTiet, tong: cfg.tong || 12, xep: {}, dot: {lanLuot: !!cfg.lanLuot, w: soTuan(), batDau: cfg.batDau || '', dot: {}}};
+  for (const l of dsAI()) data.dot.dot[l] = dotCua(l);
   for (const l of dsAI()) data.xep[l] = (xep[l] || []).slice().sort();
   tt.textContent = 'Đang gửi…';
   try {
@@ -492,6 +527,7 @@ async function gui(xoa) {
 }
 $('#guiLen').addEventListener('click', () => gui(false));
 $('#goXuong').addEventListener('click', () => gui(true));
+const dotG = (g, l) => g.dot && g.dot.lanLuot && g.dot.dot && g.dot.dot[l] ? nhanDot(g.dot.dot[l], g.dot.w || 6, g.dot.batDau) : '';
 async function taiDaXep() {
   const tt = $('#ttDaXep'), ds = $('#dsDaXep');
   tt.textContent = 'Đang tải…';
@@ -500,19 +536,20 @@ async function taiDaXep() {
     const dsGV = (kq.ds || []).filter(x => x.gv);
     if (!dsGV.length) { tt.textContent = 'Chưa có thầy cô nào đưa thời khóa biểu lên.'; ds.innerHTML = ''; return; }
     tt.textContent = `${dsGV.length} thầy cô đã đưa lên. Bấm "Tải lại" để xem bản mới nhất.`;
-    const o = {}, lopB = {S: new Set(), C: new Set()};
+    const o = {}, lopB = {S: new Set(), C: new Set()}, nhanL = {};
+    for (const g of dsGV) for (const l of Object.keys(g.xep || {})) if (dotG(g, l)) nhanL[l] = dotG(g, l);
     for (const g of dsGV) for (const [l, ks] of Object.entries(g.xep || {})) for (const k of ks) {
       const b = k.split('|')[1]; lopB[b].add(l); o[l + '#' + k] = g.gv;
     }
     let h = '<div class="hang" style="align-items:stretch;margin-bottom:16px">' + dsGV.map(g => {
       const luc = g.luc ? new Date(g.luc).toLocaleString('vi-VN') : '';
-      const dong = Object.entries(g.xep || {}).map(([l, ks]) => `<li><b>${esc(l)}</b>: ${ks.map(tenTiet).join(', ') || 'chưa xếp'}</li>`).join('');
+      const dong = Object.entries(g.xep || {}).sort((a, c) => ((g.dot && g.dot.dot && g.dot.dot[a[0]]) || 1) - ((g.dot && g.dot.dot && g.dot.dot[c[0]]) || 1)).map(([l, ks]) => `<li><b>${esc(l)}</b>${dotG(g, l) ? ` <span class="tt">(${esc(dotG(g, l))})</span>` : ''}: ${ks.map(tenTiet).join(', ') || 'chưa xếp'}</li>`).join('');
       return `<div class="lop" style="display:block;flex:1 1 260px"><div style="font-size:17px">${esc(g.gv)}</div><ul style="margin:6px 0;padding-left:18px;font-weight:600">${dong}</ul><small class="tt">Cập nhật: ${esc(luc)}</small></div>`;
     }).join('') + '</div>';
     for (const b of ['S', 'C']) {
       const lb = [...lopB[b]].sort((a, c) => soLop(a).localeCompare(soLop(c)));
       if (!lb.length) continue;
-      h += `<h3 style="margin:14px 0 8px">Môn AI trái buổi – buổi ${TEN_BUOI[b]}</h3><div class="cuon"><table><thead><tr><th scope="col">Thứ</th><th scope="col">Tiết</th>${lb.map(l => `<th scope="col">${l}</th>`).join('')}</tr></thead><tbody>`;
+      h += `<h3 style="margin:14px 0 8px">Môn AI trái buổi – buổi ${TEN_BUOI[b]}</h3><div class="cuon"><table><thead><tr><th scope="col">Thứ</th><th scope="col">Tiết</th>${lb.map(l => `<th scope="col">${l}${nhanL[l] ? `<br><small>${esc(nhanL[l])}</small>` : ''}</th>`).join('')}</tr></thead><tbody>`;
       for (const d of ['Hai', 'Ba', 'Tư', 'Năm', 'Sáu']) for (let t = 2; t <= 4; t++) {
         h += `<tr>${t === 2 ? `<th scope="row" rowspan="3">${d}</th>` : ''}<td>${t}</td>` + lb.map(l => { const g = o[l + '#' + d + '|' + b + '|' + t]; return g ? `<td style="background:var(--ai);color:#fff;font-weight:800">AI<br><small>${esc(g)}</small></td>` : '<td></td>'; }).join('') + '</tr>';
       }
