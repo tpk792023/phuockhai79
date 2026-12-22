@@ -81,7 +81,7 @@ footer{padding:26px 0 40px;color:var(--soft);font-size:14px;text-align:center}
 
 <main class="wrap">
 <h1>Xếp thời khóa biểu trái buổi môn Giáo dục AI</h1>
-<p class="lead">Tải thời khóa biểu của trường lên, chọn lớp mình dạy, rồi bấm vào ô trống để đặt tiết AI. Trang tự báo khi lớp đã đủ 7 tiết trong ngày, khi trùng GDTC, Tin học, Giáo dục địa phương hay khi thầy cô đang có tiết ở lớp khác.</p>
+<p class="lead">Tải thời khóa biểu của trường lên, chọn lớp mình dạy, rồi bấm vào ô trống để đặt tiết AI. Tiết AI trái buổi chỉ đặt ở tiết 2, 3, 4. Trang tự báo khi lớp đã đủ 7 tiết trong ngày, khi trùng GDTC, Tin học, Giáo dục địa phương hay khi thầy cô đang có tiết ở lớp khác.</p>
 
 <section class="card" aria-labelledby="b1">
  <h2 id="b1"><span class="buoc">1</span>Tải thời khóa biểu của trường</h2>
@@ -239,6 +239,9 @@ function tietNgay(l, ngay) {
 function lyDo(l, k, boQuaDu) {
   const L = lich.lop[l], [ngay] = k.split('|');
   if (L.o[k]) return 'Trùng ' + L.o[k].mon;
+  const tt = +k.split('|')[2];
+  if (tt < 2) return 'Trái buổi bắt đầu từ tiết 2';
+  if (tt >= 5) return 'Không dạy tiết 5';
   const ds = xep[l] || [];
   if (ds.includes(k)) return '';
   if (!boQuaDu && ds.length >= cfg.soTiet) return 'Lớp đã đủ ' + cfg.soTiet + ' tiết AI/tuần';
