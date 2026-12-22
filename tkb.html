@@ -185,7 +185,14 @@ const luu = () => { localStorage.setItem('tkb_cfg', JSON.stringify(cfg)); localS
 const bao = t => { const e = $('#toast'); e.textContent = t; e.classList.add('hien'); clearTimeout(bao.t); bao.t = setTimeout(() => e.classList.remove('hien'), 3200); };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const chuan = s => String(s ?? '').replace(/\s+/g, ' ').trim();
-const cungGV = (a, b) => a && b && a.toLocaleLowerCase('vi') === b.toLocaleLowerCase('vi');
+const tenGon = x => String(x || '').normalize('NFC').toLocaleLowerCase('vi').replace(/^(thầy|cô|gv)\s+/, '').replace(/\s+/g, ' ').trim();
+const cungGV = (a, b) => {
+  a = tenGon(a); b = tenGon(b);
+  if (!a || !b) return false;
+  if (a === b) return true;
+  const [ngan, dai] = a.length <= b.length ? [a, b] : [b, a];
+  return dai.endsWith(' ' + ngan);
+};
 const soLop = l => l.replace(/^(\d+)A(\d+)$/, (m, k, n) => k.padStart(2, '0') + n.padStart(2, '0'));
 
 /* ---------- Đọc tệp Excel ---------- */
