@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Học liệu Giáo dục AI – TH&amp;THCS Đa Phước</title>
+<meta name="claude:search" content="Trang học liệu chuyên đề Giáo dục AI lớp 6 đến lớp 9: bài giảng PowerPoint và phiếu học tập Word cho từng tiết. Chọn lớp, tìm bài rồi bấm tải về. Giao diện tươi sáng với bầu trời xanh, thẻ bo tròn và nút màu pastel, giống một kho tài liệu dạy học.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--ink:light-dark(#1d3c6e,#e6efff);--soft:light-dark(#4a5f80,#b6c5de);--bg:light-dark(#fff,#0f1c33);
+--card:light-dark(#fff,#16284a);--sky1:light-dark(#8fd3ff,#16365f);--sky2:light-dark(#e3f6ff,#0f1c33);
+--band:light-dark(#f3faff,#122340);--green:light-dark(#e4f7eb,#12302a);--sun:light-dark(#ffe9a8,#3a3016);
+--red:#d93d52;--blue:#1c68bf;--line:light-dark(#d8e6f3,#2a416a);
+--p6:light-dark(#ffcdd3,#5a2a33);--p7:light-dark(#ffe38f,#574618);--p8:light-dark(#bdeed1,#1d4a35);--p9:light-dark(#b4e1ff,#1b4166)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:10;background:var(--card);box-shadow:0 2px 0 var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;font-size:24px;letter-spacing:.3px}
+.logo b{color:var(--blue)}.logo i{font-style:normal;color:var(--red)}
+.logo small{display:block;font-size:12px;font-weight:700;color:var(--soft);letter-spacing:0;line-height:1}
+nav{display:flex;gap:22px;flex-wrap:wrap}nav a{text-decoration:none;font-weight:700;padding:8px 0}
+nav a:hover{color:var(--blue)}
+.hero{background:linear-gradient(var(--sky1),var(--sky2) 75%);padding:44px 0 0;text-align:center}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.08;font-weight:800;margin:0 0 14px}
+.lead{max-width:640px;margin:0 auto 28px;color:var(--soft);font-size:17px}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px;text-align:center}
+.card{background:var(--card);border-radius:24px;padding:26px 24px;box-shadow:0 6px 24px rgb(29 60 110/.08)}
+.card h2{font-size:24px;margin:0 0 18px;font-weight:800}
+.grades{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.pill{border:0;border-radius:99px;padding:12px 10px;font:800 19px Nunito,sans-serif;color:var(--ink);cursor:pointer;min-height:50px}
+.pill:focus-visible,.btn:focus-visible,.chip:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.g6{background:var(--p6)}.g7{background:var(--p7)}.g8{background:var(--p8)}.g9{background:var(--p9)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:99px;padding:14px 22px;font:800 17px Nunito,sans-serif;color:#fff;text-decoration:none;cursor:pointer;min-height:48px}
+.btn.red{background:var(--red)}.btn.blue{background:var(--blue)}.btn.wide{width:100%;text-transform:uppercase}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0 18px}
+.stats div{background:var(--band);border-radius:18px;padding:12px 6px}
+.stats strong{display:block;font-size:30px;font-weight:900;line-height:1.1}
+.stats span{font-size:14px;color:var(--soft)}
+.scene{display:block;width:100%;height:auto;margin-top:26px}
+section{padding:56px 0}
+#tai-lieu{background:var(--band)}
+h2.sec{font-size:clamp(28px,4vw,38px);font-weight:800;margin:0 0 6px;line-height:1.1}
+.sub{color:var(--soft);margin:0 0 22px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.chip{border:0;border-radius:99px;padding:10px 20px;font:800 17px Nunito,sans-serif;color:var(--ink);cursor:pointer;min-height:44px}
+.chip.all{background:var(--card)}.chip[aria-pressed=true]{background:var(--blue);color:#fff}
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-bottom:16px}
+.type{display:flex;align-items:center;gap:14px;border:3px solid transparent;border-radius:20px;padding:16px 18px;cursor:pointer;text-align:left;font:inherit;color:var(--ink)}
+.type.t1{background:var(--p7)}.type.t2{background:var(--p6)}.type[aria-pressed=true]{border-color:var(--blue)}
+.type strong{display:block;font-size:20px;font-weight:800}.type span{font-size:14px}
+.type svg{flex:none}
+.find{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.find input{flex:1 1 260px;font:16px Nunito,sans-serif;padding:12px 16px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:48px}
+.count{color:var(--soft);margin:4px 0 18px;font-weight:700}
+h3.grp{font-size:24px;margin:26px 0 14px;font-weight:800}h3.grp small{font-size:15px;color:var(--soft);font-weight:600;margin-left:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px}
+.doc{background:var(--card);border-radius:22px;padding:14px;display:flex;flex-direction:column;box-shadow:0 4px 16px rgb(29 60 110/.07)}
+.thumb{border-radius:14px;padding:16px;min-height:132px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.thumb .t{font-weight:900;font-size:15px;opacity:.85}.thumb .n{font-size:34px;font-weight:900;line-height:1}
+.thumb .game{position:absolute;right:12px;top:12px;background:var(--card);border-radius:99px;padding:3px 10px;font-size:13px;font-weight:800}
+.doc h4{font-size:18px;line-height:1.3;margin:12px 4px 4px;font-weight:800}
+.meta{font-size:14px;color:var(--soft);margin:0 4px 12px}
+.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:auto}
+.acts .btn{font-size:15px;padding:10px 8px;min-height:44px}
+.empty{padding:30px;text-align:center;color:var(--soft);font-weight:700}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
+.step{background:var(--band);border-radius:22px;padding:22px}
+.step b{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;font-size:20px;font-weight:900;margin-bottom:8px}
+.step h4{margin:0 0 4px;font-size:20px}.step p{margin:0;color:var(--soft)}
+#ppct{background:var(--green)}
+.bars{display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px;align-items:center}
+.bar span{font-weight:800}
+.track{display:flex;gap:4px;flex-wrap:wrap}
+.track i{flex:1 1 0;min-width:22px;height:34px;border-radius:9px;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:800}
+footer{background:var(--sun);padding:34px 0;text-align:center}
+footer p{margin:4px 0}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:99px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .25s;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.toast{transition:none}}
+</style>
+</head>
+<body id="top">
+<header><div class="wrap">
+ <a class="logo" href="#top" aria-label="Về đầu trang">
+  <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect x="7" y="10" width="30" height="24" rx="9" fill="#1c68bf"/><circle cx="17" cy="22" r="4" fill="#fff"/><circle cx="27" cy="22" r="4" fill="#fff"/><circle cx="17" cy="22" r="1.8" fill="#1d3c6e"/><circle cx="27" cy="22" r="1.8" fill="#1d3c6e"/><rect x="16" y="28" width="12" height="2.5" rx="1.2" fill="#fff"/><line x1="22" y1="10" x2="22" y2="4" stroke="#d93d52" stroke-width="3" stroke-linecap="round"/><circle cx="22" cy="4" r="3" fill="#d93d52"/><rect x="3" y="18" width="4" height="9" rx="2" fill="#ffcf3f"/><rect x="37" y="18" width="4" height="9" rx="2" fill="#ffcf3f"/><path d="M6 38h32" stroke="#3fb37f" stroke-width="3" stroke-linecap="round"/></svg>
+  <span><b>ĐA PHƯỚC</b> <i>AI</i><small>Trường TH&amp;THCS Đa Phước</small></span>
+ </a>
+ <nav><a href="#tai-lieu">Tài liệu</a><a href="#cach-dung">Cách dùng</a><a href="#ppct">Kế hoạch 12 tiết</a></nav>
+</div></header>
+
+<main>
+<section class="hero">
+ <div class="wrap">
+  <h1>Học liệu Giáo dục AI cho những giờ học sôi nổi</h1>
+  <p class="lead">Bài giảng PowerPoint và phiếu học tập cho chuyên đề Giáo dục AI từ lớp 6 đến lớp 9, soạn đúng theo giáo án và kế hoạch dạy học 12 tiết của trường.</p>
+  <div class="duo">
+   <div class="card">
+    <h2>Thầy cô cần tài liệu lớp mấy?</h2>
+    <div class="grades">
+     <button class="pill g6" data-go="6">Lớp 6</button><button class="pill g7" data-go="7">Lớp 7</button>
+     <button class="pill g8" data-go="8">Lớp 8</button><button class="pill g9" data-go="9">Lớp 9</button>
+    </div>
+    <a class="btn red wide" href="#tai-lieu">Xem tất cả tài liệu</a>
+   </div>
+   <div class="card">
+    <h2>Trọn bộ chuyên đề 12 tiết mỗi khối</h2>
+    <div class="stats"><div><strong id="sBG">48</strong><span>bài giảng</span></div><div><strong id="sPH">48</strong><span>bộ phiếu</span></div><div><strong id="sTC">36</strong><span>bài có trò chơi</span></div></div>
+    <a class="btn blue wide" href="#cach-dung">Cách dùng bài giảng</a>
+   </div>
+  </div>
+  <svg class="scene" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+   <circle cx="860" cy="92" r="58" fill="#ffe27a"/><circle cx="860" cy="92" r="76" fill="#ffe27a" opacity=".35"/>
+   <g fill="#fff"><ellipse cx="150" cy="70" rx="60" ry="24"/><ellipse cx="195" cy="58" rx="38" ry="26"/><ellipse cx="1010" cy="60" rx="64" ry="24"/><ellipse cx="1050" cy="48" rx="36" ry="24"/><ellipse cx="560" cy="44" rx="40" ry="16"/></g>
+   <path d="M0 200 Q200 150 400 190 T800 185 T1200 180 V260 H0Z" fill="#9edcae"/>
+   <path d="M0 225 Q300 190 600 222 T1200 215 V260 H0Z" fill="#6cc48a"/>
+   <g><rect x="470" y="128" width="260" height="98" fill="#fff6e8"/><path d="M455 132 L600 82 L745 132Z" fill="#ef8b8b"/>
+   <rect x="585" y="174" width="30" height="52" rx="14" fill="#1c68bf"/><circle cx="600" cy="112" r="13" fill="#fff" stroke="#1c68bf" stroke-width="3"/>
+   <path d="M600 104v8l5 4" stroke="#1c68bf" stroke-width="2.5" fill="none"/>
+   <g fill="#9fd4ff"><rect x="495" y="150" width="26" height="24"/><rect x="535" y="150" width="26" height="24"/><rect x="640" y="150" width="26" height="24"/><rect x="680" y="150" width="26" height="24"/></g>
+   <line x1="600" y1="82" x2="600" y2="40" stroke="#6b7a90" stroke-width="3"/><path d="M600 40h34v22h-34z" fill="#da251d"/><path d="M617 45l2 5h5l-4 3 2 5-5-3-4 3 1-5-4-3h5z" fill="#ffde00"/></g>
+   <g><rect x="330" y="170" width="70" height="50" rx="16" fill="#1c68bf"/><circle cx="352" cy="192" r="8" fill="#fff"/><circle cx="378" cy="192" r="8" fill="#fff"/><circle cx="352" cy="192" r="3.5" fill="#1d3c6e"/><circle cx="378" cy="192" r="3.5" fill="#1d3c6e"/><line x1="365" y1="170" x2="365" y2="154" stroke="#d93d52" stroke-width="4"/><circle cx="365" cy="152" r="6" fill="#d93d52"/><rect x="350" y="206" width="30" height="5" rx="2.5" fill="#fff"/></g>
+   <g><circle cx="250" cy="190" r="30" fill="#3faf6d"/><rect x="246" y="205" width="8" height="30" fill="#8a5a3b"/><circle cx="950" cy="188" r="34" fill="#3faf6d"/><rect x="946" y="205" width="8" height="32" fill="#8a5a3b"/><circle cx="800" cy="200" r="24" fill="#58c07f"/><rect x="796" y="212" width="7" height="24" fill="#8a5a3b"/></g>
+  </svg>
+ </div>
+</section>
+
+<section id="tai-lieu">
+ <div class="wrap">
+  <h2 class="sec">Tài liệu theo từng tiết</h2>
+  <p class="sub">Chọn lớp, chọn loại tài liệu rồi bấm tải về.</p>
+  <div class="chips" role="group" aria-label="Chọn lớp">
+   <button class="chip all" data-lop="0" aria-pressed="true">Tất cả</button>
+   <button class="chip g6" data-lop="6" aria-pressed="false">Lớp 6</button><button class="chip g7" data-lop="7" aria-pressed="false">Lớp 7</button>
+   <button class="chip g8" data-lop="8" aria-pressed="false">Lớp 8</button><button class="chip g9" data-lop="9" aria-pressed="false">Lớp 9</button>
+  </div>
+  <div class="types">
+   <button class="type t1" data-type="pptx" aria-pressed="false">
+    <svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><rect x="5" y="9" width="42" height="28" rx="5" fill="#fff" stroke="#1d3c6e" stroke-width="2.5"/><path d="M14 30l8-9 6 6 4-4 7 7" stroke="#d93d52" stroke-width="3" fill="none" stroke-linejoin="round"/><path d="M26 37v7M18 46h16" stroke="#1d3c6e" stroke-width="2.5" stroke-linecap="round"/></svg>
+    <span><strong>Bài giảng PowerPoint</strong><span>Có hiệu ứng, đồng hồ, trò chơi</span></span></button>
+   <button class="type t2" data-type="docx" aria-pressed="false">
+    <svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><path d="M12 5h20l10 10v32H12z" fill="#fff" stroke="#1d3c6e" stroke-width="2.5" stroke-linejoin="round"/><path d="M32 5v10h10" fill="none" stroke="#1d3c6e" stroke-width="2.5"/><path d="M18 24h18M18 31h18M18 38h11" stroke="#1c68bf" stroke-width="3" stroke-linecap="round"/></svg>
+    <span><strong>Phiếu học tập Word</strong><span>In cho học sinh, có đáp án cho GV</span></span></button>
+  </div>
+  <div class="find"><input id="q" type="search" placeholder="Tìm bài, ví dụ: đạo đức, dữ liệu, chatbot" aria-label="Tìm tài liệu"></div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <div id="list"></div>
+ </div>
+</section>
+
+<section id="cach-dung">
+ <div class="wrap">
+  <h2 class="sec">Dùng bài giảng trong ba bước</h2>
+  <p class="sub">Mỗi tiết gồm một bài giảng và một bộ phiếu khớp với nhau.</p>
+  <div class="steps">
+   <div class="step"><b>1</b><h4>Tải về</h4><p>Bấm nút Bài giảng và Phiếu của tiết cần dạy. Phiếu in trước cho học sinh.</p></div>
+   <div class="step"><b>2</b><h4>Trình chiếu</h4><p>Mở bằng PowerPoint, bấm chuột để hiện từng ý, đáp án và lật thẻ trò chơi. Nút vàng chạy đồng hồ đếm ngược.</p></div>
+   <div class="step"><b>3</b><h4>Xem ghi chú</h4><p>Phần ghi chú dưới mỗi slide có các bước tổ chức hoạt động lấy từ giáo án.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="ppct">
+ <div class="wrap">
+  <h2 class="sec">Kế hoạch 12 tiết của mỗi khối</h2>
+  <p class="sub">Mỗi ô là một tiết. Bấm vào ô để đến tài liệu của tiết đó.</p>
+  <div class="bars" id="bars"></div>
+ </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+ <p><strong>Trường TH&amp;THCS Đa Phước</strong> · Chuyên đề Giáo dục AI · Năm học 2026–2027</p>
+ <p>Tài liệu soạn theo giáo án và kế hoạch dạy học của trường.</p>
+</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const D = [{"lop": 6, "tiet": 1, "so": "Bài 1", "ten": "Giới thiệu AI (AI do con người tạo ra và điều khiển)", "trochoi": true, "slide": 22, "pht": 5, "pptx": "files/lop6/Lop6_Tiet01_Bai1_GioiThieuAI_BaiGiang.pptx", "docx": "files/lop6/Lop6_Tiet01_Bai1_GioiThieuAI_PhieuHocTap.docx", "kb": [156, 27]}, {"lop": 6, "tiet": 2, "so": "Bài 2", "ten": "Dạy máy học", "trochoi": true, "slide": 23, "pht": 5, "pptx": "files/lop6/Lop6_Tiet02_Bai2_DayMayHoc_BaiGiang.pptx", "docx": "files/lop6/Lop6_Tiet02_Bai2_DayMayHoc_PhieuHocTap.docx", "kb": [149, 39]}, {"lop": 6, "tiet": 3, "so": "Bài 3", "ten": "Nhận dạng hình ảnh", "trochoi": true, "slide": 19, "pht": 5, "pptx": "files/lop6/Lop6_Tiet03_Bai3_NhanDangHinhAnh_BaiGiang.pptx", "docx": "files/lop6/Lop6_Tiet03_Bai3_NhanDangHinhAnh_PhieuHocTap.docx", "kb": [136, 39]}, {"lop": 6, "tiet": 4, "so": "Bài 4", "ten": "Nhận dạng âm thanh và tiếng ồn", "trochoi": true, "slide": 23, "pht": 5, "pptx": "files/lop6/Lop6_Tiet04_Bai4_NhanDangAmThanhVaTiengOn_BaiGiang.pptx", "docx": "files/lop6/Lop6_Tiet04_Bai4_NhanDangAmThanhVaTiengOn_PhieuHocTap.docx", "kb": [150, 39]}, {"lop": 6, "tiet": 5, "so": "Bài 5", "ten": "Nhận dạng tư thế và chuyển động", "trochoi": true, "slide": 19, "pht": 5, "pptx": "files/lop6/Lop6_Tiet05_Bai5_NhanDangTuTheVaChuyenDong_BaiGiang.pptx", "docx": "files/lop6/Lop6_Tiet05_Bai5_NhanDangTuTheVaChuyenDong_PhieuHocTap.docx", "kb": [137, 39]}, {"lop": 6, "tiet": 6, "so": "Bài 6", "ten": "Chương trình máy tính (Tích hợp thuật toán phân loại theo dữ liệu gán nhãn)", "trochoi": true, "slide": 23, "pht": 5, "pptx": "files/lop6/Lop6_Tiet06_Bai6_ChuongTrinhMayTinh_BaiGiang.pptx", "docx": "files/lop6/Lop6_Tiet06_Bai6_ChuongTrinhMayTinh_PhieuHocTap.docx", "kb": [150, 39]}, {"lop": 6, "tiet": 7, "so": "Bài 7", "ten": "Sử dụng mô hình AI trong lập trình trực quan", "trochoi": true, "slide": 21, "pht": 5, "pptx": "files/lop6/Lop6_Tiet07_Bai7_SuDungMoHinhAITrongLapTrinhTrucQuan_BaiGiang.pptx", "docx": "files/lop6/Lop6_Tiet07_Bai7_SuDungMoHinhAITrongLapTrinhTrucQuan_PhieuHocTap.docx", "kb": [143, 39]}, {"lop": 6, "tiet": 8, "so": "Bài 8", "ten": "AI dịch thuật", "trochoi": true, "slide": 21, "pht": 5, "pptx": "files/lop6/Lop6_Tiet08_Bai8_AIDichThuat_BaiGiang.pptx", "docx": "files/lop6/Lop6_Tiet08_Bai8_AIDichThuat_PhieuHocTap.docx", "kb": [143, 39]}, {"lop": 6, "tiet": 9, "so": "Bài 9", "ten": "Máy biết nói", "trochoi": true, "slide": 19, "pht": 5, "pptx": "files/lop6/Lop6_Tiet09_Bai9_MayBietNoi_BaiGiang.pptx", "docx": "files/lop6/Lop6_Tiet09_Bai9_MayBietNoi_PhieuHocTap.docx", "kb": [136, 39]}, {"lop": 6, "tiet": 10, "so": "Bài 10", "ten": "Xây dựng trợ lí ảo", "trochoi": true, "slide": 19, "pht": 5, "pptx": "files/lop6/Lop6_Tiet10_Bai10_XayDungTroLiAo_BaiGiang.pptx", "docx": "files/lop6/Lop6_Tiet10_Bai10_XayDungTroLiAo_PhieuHocTap.docx", "kb": [137, 39]}, {"lop": 6, "tiet": 11, "so": "Bài 12", "ten": "Đạo đức AI (Giới hạn của AI và Bảo vệ quyền riêng tư)", "trochoi": true, "slide": 23, "pht": 5, "pptx": "files/lop6/Lop6_Tiet11_Bai12_DaoDucAI_BaiGiang.pptx", "docx": "files/lop6/Lop6_Tiet11_Bai12_DaoDucAI_PhieuHocTap.docx", "kb": [157, 39]}, {"lop": 6, "tiet": 12, "so": "Bài 13", "ten": "Dự án AI sáng tạo", "trochoi": true, "slide": 17, "pht": 3, "pptx": "files/lop6/Lop6_Tiet12_Bai13_DuAnAISangTao_BaiGiang.pptx", "docx": "files/lop6/Lop6_Tiet12_Bai13_DuAnAISangTao_PhieuHocTap.docx", "kb": [114, 39]}, {"lop": 7, "tiet": 1, "so": "Bài 1", "ten": "Dữ liệu dạng danh sách", "trochoi": true, "slide": 20, "pht": 5, "pptx": "files/lop7/Lop7_Tiet01_Bai1_DuLieuDangDanhSach_BaiGiang.pptx", "docx": "files/lop7/Lop7_Tiet01_Bai1_DuLieuDangDanhSach_PhieuHocTap.docx", "kb": [147, 39]}, {"lop": 7, "tiet": 2, "so": "Bài 2", "ten": "Chất lượng dữ liệu và thiên vị dữ liệu trong AI", "trochoi": true, "slide": 21, "pht": 5, "pptx": "files/lop7/Lop7_Tiet02_Bai2_ChatLuongDuLieuVaThienVi_BaiGiang.pptx", "docx": "files/lop7/Lop7_Tiet02_Bai2_ChatLuongDuLieuVaThienVi_PhieuHocTap.docx", "kb": [145, 39]}, {"lop": 7, "tiet": 3, "so": "Bài 3", "ten": "Giới thiệu Học có giám sát", "trochoi": true, "slide": 19, "pht": 5, "pptx": "files/lop7/Lop7_Tiet03_Bai3_GioiThieuHocCoGiamSat_BaiGiang.pptx", "docx": "files/lop7/Lop7_Tiet03_Bai3_GioiThieuHocCoGiamSat_PhieuHocTap.docx", "kb": [136, 39]}, {"lop": 7, "tiet": 4, "so": "Bài 4", "ten": "Lên kế hoạch và thu thập dữ liệu cho phân loại", "trochoi": true, "slide": 21, "pht": 5, "pptx": "files/lop7/Lop7_Tiet04_Bai4_LenKeHoachVaThuThapDuLieu_BaiGiang.pptx", "docx": "files/lop7/Lop7_Tiet04_Bai4_LenKeHoachVaThuThapDuLieu_PhieuHocTap.docx", "kb": [144, 39]}, {"lop": 7, "tiet": 5, "so": "Bài 5", "ten": "Huấn luyện và kiểm thử mô hình phân loại (Tiết 1)", "trochoi": true, "slide": 23, "pht": 5, "pptx": "files/lop7/Lop7_Tiet05_Bai5_HuanLuyenVaKiemThu_Tiet1_BaiGiang.pptx", "docx": "files/lop7/Lop7_Tiet05_Bai5_HuanLuyenVaKiemThu_Tiet1_PhieuHocTap.docx", "kb": [151, 39]}, {"lop": 7, "tiet": 6, "so": "Bài 5", "ten": "Huấn luyện và kiểm thử mô hình phân loại (Tiết 2 – Tích hợp thực hành & Xác thực kết quả AI)", "trochoi": true, "slide": 23, "pht": 5, "pptx": "files/lop7/Lop7_Tiet06_Bai5_HuanLuyenVaKiemThu_Tiet2_BaiGiang.pptx", "docx": "files/lop7/Lop7_Tiet06_Bai5_HuanLuyenVaKiemThu_Tiet2_PhieuHocTap.docx", "kb": [152, 40]}, {"lop": 7, "tiet": 7, "so": "Bài 7", "ten": "Tìm hiểu về dự đoán qua dữ liệu", "trochoi": true, "slide": 22, "pht": 5, "pptx": "files/lop7/Lop7_Tiet07_Bai7_TimHieuVeDuDoanQuaDuLieu_BaiGiang.pptx", "docx": "files/lop7/Lop7_Tiet07_Bai7_TimHieuVeDuDoanQuaDuLieu_PhieuHocTap.docx", "kb": [152, 39]}, {"lop": 7, "tiet": 8, "so": "Bài 8", "ten": "Tìm quy luật bằng trực quan hóa dữ liệu", "trochoi": true, "slide": 23, "pht": 5, "pptx": "files/lop7/Lop7_Tiet08_Bai8_TimQuyLuatBangTrucQuanHoaDuLieu_BaiGiang.pptx", "docx": "files/lop7/Lop7_Tiet08_Bai8_TimQuyLuatBangTrucQuanHoaDuLieu_PhieuHocTap.docx", "kb": [149, 39]}, {"lop": 7, "tiet": 9, "so": "Bài 9", "ten": "Mô phỏng dự đoán bằng quy tắc", "trochoi": true, "slide": 21, "pht": 5, "pptx": "files/lop7/Lop7_Tiet09_Bai9_MoPhongDuDoanBangQuyTac_BaiGiang.pptx", "docx": "files/lop7/Lop7_Tiet09_Bai9_MoPhongDuDoanBangQuyTac_PhieuHocTap.docx", "kb": [143, 39]}, {"lop": 7, "tiet": 10, "so": "Bài 11", "ten": "Giới thiệu Học không giám sát", "trochoi": true, "slide": 23, "pht": 5, "pptx": "files/lop7/Lop7_Tiet10_Bai11_GioiThieuHocKhongGiamSat_BaiGiang.pptx", "docx": "files/lop7/Lop7_Tiet10_Bai11_GioiThieuHocKhongGiamSat_PhieuHocTap.docx", "kb": [150, 39]}, {"lop": 7, "tiet": 11, "so": "Bài 12", "ten": "Giới thiệu Học tăng cường", "trochoi": true, "slide": 21, "pht": 5, "pptx": "files/lop7/Lop7_Tiet11_Bai12_GioiThieuHocTangCuong_BaiGiang.pptx", "docx": "files/lop7/Lop7_Tiet11_Bai12_GioiThieuHocTangCuong_PhieuHocTap.docx", "kb": [144, 40]}, {"lop": 7, "tiet": 12, "so": "Bài 13", "ten": "Dự án sáng tạo (Xây dựng sản phẩm AI giải quyết vấn đề cộng đồng)", "trochoi": true, "slide": 17, "pht": 3, "pptx": "files/lop7/Lop7_Tiet12_Bai13_DuAnSangTao_BaiGiang.pptx", "docx": "files/lop7/Lop7_Tiet12_Bai13_DuAnSangTao_PhieuHocTap.docx", "kb": [116, 39]}, {"lop": 8, "tiet": 1, "so": "Bài 1", "ten": "Con người tương tác với AI như thế nào?", "trochoi": true, "slide": 21, "pht": 5, "pptx": "files/lop8/Lop8_Tiet01_Bai1_ConNguoiTuongTacVoiAI_BaiGiang.pptx", "docx": "files/lop8/Lop8_Tiet01_Bai1_ConNguoiTuongTacVoiAI_PhieuHocTap.docx", "kb": [143, 27]}, {"lop": 8, "tiet": 2, "so": "Bài 2", "ten": "Giao diện người dùng và trải nghiệm người dùng trí tuệ nhân tạo", "trochoi": true, "slide": 21, "pht": 5, "pptx": "files/lop8/Lop8_Tiet02_Bai2_GiaoDienVaTraiNghiemNguoiDung_BaiGiang.pptx", "docx": "files/lop8/Lop8_Tiet02_Bai2_GiaoDienVaTraiNghiemNguoiDung_PhieuHocTap.docx", "kb": [142, 26]}, {"lop": 8, "tiet": 3, "so": "Bài 3", "ten": "Kiến trúc AI cơ bản (Kiến trúc lấy con người làm trung tâm)", "trochoi": true, "slide": 21, "pht": 5, "pptx": "files/lop8/Lop8_Tiet03_Bai3_KienTrucAICoBan_BaiGiang.pptx", "docx": "files/lop8/Lop8_Tiet03_Bai3_KienTrucAICoBan_PhieuHocTap.docx", "kb": [150, 39]}, {"lop": 8, "tiet": 4, "so": "Bài 4", "ten": "Xác định ý định và lập trình hội thoại theo từ khóa", "trochoi": true, "slide": 21, "pht": 5, "pptx": "files/lop8/Lop8_Tiet04_Bai4_XacDinhYDinhVaLapTrinhHoiThoai_BaiGiang.pptx", "docx": "files/lop8/Lop8_Tiet04_Bai4_XacDinhYDinhVaLapTrinhHoiThoai_PhieuHocTap.docx", "kb": [144, 40]}, {"lop": 8, "tiet": 5, "so": "Bài 5", "ten": "Xây dựng hội thoại linh hoạt dựa trên luồng và trạng thái (Sử dụng biến trạng thái)", "trochoi": true, "slide": 21, "pht": 5, "pptx": "files/lop8/Lop8_Tiet05_Bai5_XayDungHoiThoaiCoTrangThai_BaiGiang.pptx", "docx": "files/lop8/Lop8_Tiet05_Bai5_XayDungHoiThoaiCoTrangThai_PhieuHocTap.docx", "kb": [144, 27]}, {"lop": 8, "tiet": 6, "so": "Bài 6", "ten": "Thiết kế kịch bản hội thoại và tính cách Chatbot", "trochoi": true, "slide": 23, "pht": 5, "pptx": "files/lop8/Lop8_Tiet06_Bai6_ThietKeKichBanVaTinhCachChatbot_BaiGiang.pptx", "docx": "files/lop8/Lop8_Tiet06_Bai6_ThietKeKichBanVaTinhCachChatbot_PhieuHocTap.docx", "kb": [150, 27]}, {"lop": 8, "tiet": 7, "so": "Bài 7", "ten": "Đạo đức chatbot", "trochoi": true, "slide": 23, "pht": 5, "pptx": "files/lop8/Lop8_Tiet07_Bai7_DaoDucChatbotVaTrachNhiemGiaiTrinh_BaiGiang.pptx", "docx": "files/lop8/Lop8_Tiet07_Bai7_DaoDucChatbotVaTrachNhiemGiaiTrinh_PhieuHocTap.docx", "kb": [157, 27]}, {"lop": 8, "tiet": 8, "so": "Bài 8", "ten": "AI nhận dạng cảm xúc qua khuôn mặt", "trochoi": true, "slide": 21, "pht": 5, "pptx": "files/lop8/Lop8_Tiet08_Bai8_AINhanDangCamXucQuaKhuonMat_BaiGiang.pptx", "docx": "files/lop8/Lop8_Tiet08_Bai8_AINhanDangCamXucQuaKhuonMat_PhieuHocTap.docx", "kb": [144, 39]}, {"lop": 8, "tiet": 9, "so": "Bài 9", "ten": "AI nghe cảm xúc qua giọng nói", "trochoi": true, "slide": 22, "pht": 5, "pptx": "files/lop8/Lop8_Tiet09_Bai9_AINgheCamXucQuaGiongNoiVaVanBan_BaiGiang.pptx", "docx": "files/lop8/Lop8_Tiet09_Bai9_AINgheCamXucQuaGiongNoiVaVanBan_PhieuHocTap.docx", "kb": [146, 27]}, {"lop": 8, "tiet": 10, "so": "Bài 11", "ten": "Các sự cố AI điển hình và quản trị rủi ro", "trochoi": true, "slide": 18, "pht": 5, "pptx": "files/lop8/Lop8_Tiet10_Bai11_CacSuCoAIDienHinhVaRuiRoAnToan_BaiGiang.pptx", "docx": "files/lop8/Lop8_Tiet10_Bai11_CacSuCoAIDienHinhVaRuiRoAnToan_PhieuHocTap.docx", "kb": [141, 27]}, {"lop": 8, "tiet": 11, "so": "Bài 12", "ten": "Xác định vấn đề và thiết kế dự án", "trochoi": true, "slide": 18, "pht": 5, "pptx": "files/lop8/Lop8_Tiet11_Bai12_XacDinhVanDeVaLapKeHoachDuAnAI_BaiGiang.pptx", "docx": "files/lop8/Lop8_Tiet11_Bai12_XacDinhVanDeVaLapKeHoachDuAnAI_PhieuHocTap.docx", "kb": [134, 27]}, {"lop": 8, "tiet": 12, "so": "Bài 13", "ten": "Phát triển sản phẩm và trình bày sản phẩ dự án", "trochoi": true, "slide": 14, "pht": 3, "pptx": "files/lop8/Lop8_Tiet12_Bai13_PhatTrienVaTrinhBaySanPhamDuAnAI_BaiGiang.pptx", "docx": "files/lop8/Lop8_Tiet12_Bai13_PhatTrienVaTrinhBaySanPhamDuAnAI_PhieuHocTap.docx", "kb": [105, 26]}, {"lop": 9, "tiet": 1, "so": "Bài 1", "ten": "AI và tương lai nghề nghiệp", "trochoi": true, "slide": 23, "pht": 5, "pptx": "files/lop9/Lop9_Tiet01_Bai1_AIVaTuongLaiNgheNghiep_BaiGiang.pptx", "docx": "files/lop9/Lop9_Tiet01_Bai1_AIVaTuongLaiNgheNghiep_PhieuHocTap.docx", "kb": [156, 39]}, {"lop": 9, "tiet": 2, "so": "Bài 2", "ten": "Đạo đức AI: Công bằng, Trách nhiệm, Minh bạch", "trochoi": true, "slide": 23, "pht": 5, "pptx": "files/lop9/Lop9_Tiet02_Bai2_DaoDucAICongBangTrachNhiemMinhBach_BaiGiang.pptx", "docx": "files/lop9/Lop9_Tiet02_Bai2_DaoDucAICongBangTrachNhiemMinhBach_PhieuHocTap.docx", "kb": [156, 39]}, {"lop": 9, "tiet": 3, "so": "Bài 3", "ten": "Quyền riêng tư và Quản trị AI", "trochoi": true, "slide": 23, "pht": 5, "pptx": "files/lop9/Lop9_Tiet03_Bai3_QuyenRiengTuVaQuanTriAI_BaiGiang.pptx", "docx": "files/lop9/Lop9_Tiet03_Bai3_QuyenRiengTuVaQuanTriAI_PhieuHocTap.docx", "kb": [157, 40]}, {"lop": 9, "tiet": 4, "so": "Bài 4", "ten": "AI trong các vấn đề xã hội (Y tế và Giáo dục)", "trochoi": true, "slide": 21, "pht": 5, "pptx": "files/lop9/Lop9_Tiet04_Bai4_AITrongCacVanDeXaHoi_BaiGiang.pptx", "docx": "files/lop9/Lop9_Tiet04_Bai4_AITrongCacVanDeXaHoi_PhieuHocTap.docx", "kb": [150, 39]}, {"lop": 9, "tiet": 5, "so": "Bài 5", "ten": "AI và môi trường bền vững", "trochoi": true, "slide": 18, "pht": 5, "pptx": "files/lop9/Lop9_Tiet05_Bai5_AIVaMoiTruongBenVung_BaiGiang.pptx", "docx": "files/lop9/Lop9_Tiet05_Bai5_AIVaMoiTruongBenVung_PhieuHocTap.docx", "kb": [140, 39]}, {"lop": 9, "tiet": 6, "so": "Bài 8", "ten": "Vấn đề và giải pháp (Đề xuất giải pháp AI vì cộng đồng)", "trochoi": true, "slide": 19, "pht": 5, "pptx": "files/lop9/Lop9_Tiet06_Bai8_VanDeVaGiaiPhap_BaiGiang.pptx", "docx": "files/lop9/Lop9_Tiet06_Bai8_VanDeVaGiaiPhap_PhieuHocTap.docx", "kb": [136, 39]}, {"lop": 9, "tiet": 7, "so": "Bài 9", "ten": "Lập kế hoạch (Vai trò đồng sáng tạo và dẫn dắt của con người)", "trochoi": true, "slide": 21, "pht": 5, "pptx": "files/lop9/Lop9_Tiet07_Bai9_LapKeHoachDuAnAI_BaiGiang.pptx", "docx": "files/lop9/Lop9_Tiet07_Bai9_LapKeHoachDuAnAI_PhieuHocTap.docx", "kb": [144, 27]}, {"lop": 9, "tiet": 8, "so": "Bài 10", "ten": "Chuẩn bị dữ liệu (Tiết 1 – Thu thập dữ liệu bảo đảm công bằng, không thiên vị)", "trochoi": true, "slide": 19, "pht": 5, "pptx": "files/lop9/Lop9_Tiet08_Bai10_ChuanBiDuLieu_Tiet1_BaiGiang.pptx", "docx": "files/lop9/Lop9_Tiet08_Bai10_ChuanBiDuLieu_Tiet1_PhieuHocTap.docx", "kb": [138, 39]}, {"lop": 9, "tiet": 9, "so": "Bài 10", "ten": "Chuẩn bị dữ liệu (Tiết 2 – Tích hợp thực hành Cải thiện bộ dữ liệu nâng cao chất lượng AI)", "trochoi": true, "slide": 20, "pht": 5, "pptx": "files/lop9/Lop9_Tiet09_Bai10_ChuanBiDuLieu_Tiet2_BaiGiang.pptx", "docx": "files/lop9/Lop9_Tiet09_Bai10_ChuanBiDuLieu_Tiet2_PhieuHocTap.docx", "kb": [142, 40]}, {"lop": 9, "tiet": 10, "so": "Bài 11", "ten": "Xây dựng sản phẩm", "trochoi": true, "slide": 21, "pht": 5, "pptx": "files/lop9/Lop9_Tiet10_Bai11_XayDungSanPhamAIViCongDong_BaiGiang.pptx", "docx": "files/lop9/Lop9_Tiet10_Bai11_XayDungSanPhamAIViCongDong_PhieuHocTap.docx", "kb": [143, 27]}, {"lop": 9, "tiet": 11, "so": "Bài 12", "ten": "Kiểm thử và hoàn thiện sản phẩm", "trochoi": true, "slide": 21, "pht": 5, "pptx": "files/lop9/Lop9_Tiet11_Bai12_KiemThuVaHoanThienSanPhamAI_BaiGiang.pptx", "docx": "files/lop9/Lop9_Tiet11_Bai12_KiemThuVaHoanThienSanPhamAI_PhieuHocTap.docx", "kb": [145, 27]}, {"lop": 9, "tiet": 12, "so": "Bài 13", "ten": "Trình bày kết quả dự án", "trochoi": true, "slide": 12, "pht": 2, "pptx": "files/lop9/Lop9_Tiet12_Bai13_TrinhBayKetQuaDuAnAIViCongDong_BaiGiang.pptx", "docx": "files/lop9/Lop9_Tiet12_Bai13_TrinhBayKetQuaDuAnAIViCongDong_PhieuHocTap.docx", "kb": [89, 26]}];
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const st = {lop: 0, type: '', q: ''};
+try { Object.assign(st, JSON.parse(localStorage.getItem('dp-ai-loc') || '{}')); } catch (e) {}
+const nfd = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
+const pad = n => String(n).padStart(2, '0');
+$('#sBG').textContent = D.length; $('#sPH').textContent = D.length; $('#sTC').textContent = D.filter(d => d.trochoi).length;
+
+function card(d) {
+  const p = d.trochoi ? '<span class="game">Có trò chơi</span>' : '';
+  const b1 = st.type !== 'docx' ? `<button class="btn blue" data-f="${esc(d.pptx)}">Bài giảng</button>` : '';
+  const b2 = st.type !== 'pptx' ? `<button class="btn red" data-f="${esc(d.docx)}">Phiếu</button>` : '';
+  return `<article class="doc" id="l${d.lop}t${d.tiet}"><div class="thumb g${d.lop}">${p}<span class="t">Lớp ${d.lop} · Tiết ${pad(d.tiet)}</span><span class="n">${esc(d.so)}</span></div>
+  <h4>${esc(d.ten)}</h4><p class="meta">${d.slide} slide · ${d.pht} phiếu · ${d.kb[0]} KB + ${d.kb[1]} KB</p>
+  <div class="acts" style="${b1 && b2 ? '' : 'grid-template-columns:1fr'}">${b1}${b2}</div></article>`;
+}
+function render() {
+  const q = nfd(st.q.trim());
+  const rows = D.filter(d => (!st.lop || d.lop === st.lop) && (!q || nfd(`${d.so} ${d.ten} tiet ${d.tiet}`).includes(q)));
+  $('#count').textContent = rows.length + ' tiết' + (st.type ? ' · ' + (st.type === 'pptx' ? 'bài giảng PowerPoint' : 'phiếu học tập Word') : '') + '.';
+  let h = '';
+  for (const l of [6, 7, 8, 9]) {
+    const r = rows.filter(d => d.lop === l);
+    if (r.length) h += `<h3 class="grp">Lớp ${l}<small>${r.length} tiết</small></h3><div class="grid">${r.map(card).join('')}</div>`;
+  }
+  $('#list').innerHTML = h || '<p class="empty">Chưa có tài liệu khớp. Thầy cô thử từ khác nhé.</p>';
+  $$('.chip').forEach(c => c.setAttribute('aria-pressed', String(+c.dataset.lop === st.lop)));
+  $$('.type').forEach(c => c.setAttribute('aria-pressed', String(c.dataset.type === st.type)));
+  try { localStorage.setItem('dp-ai-loc', JSON.stringify(st)); } catch (e) {}
+}
+$('#bars').innerHTML = [6, 7, 8, 9].map(l => `<div class="bar"><span>Lớp ${l}</span><div class="track">${D.filter(d => d.lop === l).map(d => `<i class="g${l}" role="link" tabindex="0" title="${esc(d.so + '. ' + d.ten)}" data-j="l${l}t${d.tiet}">${d.tiet}</i>`).join('')}</div></div>`).join('');
+$('#q').value = st.q;
+render();
+
+const toast = t => { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.k); toast.k = setTimeout(() => e.classList.remove('on'), 2600); };
+let dl = null;
+self.claude?.use?.('downloads').then(x => { dl = x; }).catch(() => {});
+async function get(path, btn) {
+  const name = path.split('/').pop();
+  if (!dl) { const a = document.createElement('a'); a.href = path; a.download = name; document.body.appendChild(a); a.click(); a.remove(); toast('Đang tải ' + name); return; }
+  const old = btn.textContent; btn.textContent = 'Đang tải…'; btn.disabled = true;
+  try {
+    const r = await fetch(path); if (!r.ok) throw new Error(r.status);
+    await dl.save({filename: name, data: await r.blob()});
+    toast('Đã lưu ' + name);
+  } catch (e) { toast('Chưa tải được, thầy cô bấm lại nhé.'); }
+  finally { btn.textContent = old; btn.disabled = false; }
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('button,[data-j]'); if (!t) return;
+  if (t.dataset.f) get(t.dataset.f, t);
+  else if (t.dataset.lop !== undefined) { st.lop = +t.dataset.lop; render(); }
+  else if (t.dataset.type) { st.type = st.type === t.dataset.type ? '' : t.dataset.type; render(); }
+  else if (t.dataset.go) { st.lop = +t.dataset.go; st.q = ''; $('#q').value = ''; render(); $('#tai-lieu').scrollIntoView(); }
+  else if (t.dataset.j) jump(t.dataset.j);
+});
+function jump(id) { st.lop = 0; st.q = ''; $('#q').value = ''; render(); const el = document.getElementById(id); if (el) { el.scrollIntoView({block: 'center'}); el.animate?.([{outline: '4px solid #1c68bf'}, {outline: '4px solid transparent'}], 1600); } }
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.dataset?.j) jump(e.target.dataset.j); });
+$('#q').addEventListener('input', e => { st.q = e.target.value; render(); });
+addEventListener('claude:export', e => e.detail.setRows('#list', D.map(d => ({'Lớp': d.lop, 'Tiết': d.tiet, 'Bài': d.so + '. ' + d.ten, 'Bài giảng': d.pptx, 'Phiếu': d.docx}))));
+}
+</script>
+</body>
+</html>
