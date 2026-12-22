@@ -319,6 +319,14 @@ function kiemLai() {
   }
   return bo;
 }
+function suaThieu() {
+  const bo = kiemLai();
+  if (!bo) return;
+  const con = [];
+  for (const l of dsAI()) if ((xep[l] || []).length < cfg.soTiet) { xepLop(l); if (xep[l].length < cfg.soTiet) con.push(l); }
+  luu();
+  bao('Em đã thay ' + bo + ' tiết bị trùng giờ bằng tiết khác.' + (con.length ? ' Lớp ' + con.join(', ') + ' còn thiếu, thầy cô bấm "Tự xếp giúp tất cả lớp".' : ''));
+}
 const ngayDung = () => lich.ngay.filter(d => d !== 'Bảy');
 for (const l in xep) xep[l] = xep[l].filter(k => !k.startsWith('Bảy|') && +k.split('|')[2] >= 2 && +k.split('|')[2] <= 4).filter((k, i, a) => a.indexOf(k) === i); delete cfg.thuBay;
 const lienNhau = () => cfg.lien && cfg.soTiet >= 2;
@@ -441,7 +449,7 @@ $('#khuCaiDat').addEventListener('change', e => {
   if (t.id === 'lanLuot') cfg.lanLuot = t.checked;
   if (t.id === 'batDau') cfg.batDau = t.value;
   if (t.id === 'lien') { cfg.lien = t.checked; xep = {}; bao('Đã đổi cách xếp, thầy cô xếp lại tiết AI nhé.'); }
-  if (['gvMacDinh', 'chungTin', 'soPhong', 'lanLuot'].includes(t.id)) { const bo = kiemLai(); if (bo) bao('Em bỏ ' + bo + ' tiết không còn hợp lệ. Thầy cô bấm "Tự xếp giúp tất cả lớp" để xếp lại.'); }
+  if (['gvMacDinh', 'chungTin', 'soPhong', 'lanLuot'].includes(t.id)) suaThieu();
   veLai();
 });
 $('#khuXep').addEventListener('change', e => {
@@ -593,7 +601,7 @@ function moXem(mo) {
 }
 $('#moXem').addEventListener('click', () => moXem());
 if (location.hash === '#xem') $('#xem').scrollIntoView();
-kiemLai(); veHet();
+suaThieu(); veHet();
 </script>
 </body>
 </html>
