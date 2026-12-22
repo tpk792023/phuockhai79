@@ -139,6 +139,23 @@ footer{padding:26px 0 40px;color:var(--soft);font-size:14px;text-align:center}
   <button class="btn w" onclick="print()">In</button>
  </div>
 </section>
+
+<section class="card an noin" id="khuGui" aria-labelledby="b5">
+ <h2 id="b5"><span class="buoc">5</span>Đưa lên để mọi người theo dõi</h2>
+ <p class="tt" style="margin:0 0 12px">Lần đầu đưa lên, thầy cô tự đặt một mã riêng, ít nhất 4 số hoặc chữ, và nhớ mã này. Những lần sau sửa hay gỡ xuống đều phải nhập đúng mã đó, nên người khác không sửa được thời khóa biểu của mình.</p>
+ <div class="hang" style="align-items:flex-end">
+  <label class="f" style="width:220px">Mã của thầy cô<input type="password" id="maGui" autocomplete="off" minlength="4" maxlength="20"></label>
+  <button class="btn r" id="guiLen">Đưa lên</button>
+  <button class="btn w" id="goXuong">Gỡ xuống</button>
+ </div>
+ <p class="tt" id="ttGui" style="margin:10px 0 0" role="status"></p>
+</section>
+
+<section class="card" id="daXep" aria-labelledby="b6">
+ <div class="hang" style="justify-content:space-between"><h2 id="b6" style="margin:0">Thời khóa biểu đã xếp của các thầy cô</h2><button class="btn w noin" id="taiLai">Tải lại</button></div>
+ <p class="tt" id="ttDaXep" style="margin:8px 0 12px">Đang tải…</p>
+ <div id="dsDaXep"></div>
+</section>
 </main>
 <footer><div class="wrap"><p><strong>Trường TH&amp;THCS Đa Phước</strong> · Chuyên đề Giáo dục AI</p><p>Trang web được thiết kế bởi Thầy Tống Phước Khải – Giáo viên Trường TH&amp;THCS Đa Phước – Vĩnh Hậu – An Giang</p></div></footer>
 <div class="toast" id="toast" role="status"></div>
@@ -361,7 +378,7 @@ function veTongHop() {
 function veHet() {
   if (!lich) return;
   $('#ttTep').textContent = `Đang dùng: ${lich.ten} (đọc lúc ${lich.luc}) · ${Object.keys(lich.lop).length} lớp. Có thời khóa biểu mới thì tải lên lại, tiết AI đã đặt vẫn giữ.`;
-  ['#khuCaiDat', '#khuXep', '#in'].forEach(s => $(s).classList.remove('an'));
+  ['#khuCaiDat', '#khuXep', '#in', '#khuGui'].forEach(s => $(s).classList.remove('an'));
   veCaiDat(); veTab(); veLuoi(); veTongHop();
 }
 const veLai = () => { luu(); veTab(); veLuoi(); veTongHop(); };
@@ -452,6 +469,59 @@ $('#taiExcel').addEventListener('click', () => {
   if (!wb.SheetNames.length) { bao('Chưa có lớp nào để xuất.'); return; }
   XLSX.writeFile(wb, 'TKB trai buoi mon AI' + (cfg.gv ? ' - ' + cfg.gv : '') + '.xlsx');
 });
+/* ---------- Đưa lên Google Sheets ---------- */
+const MAY = 'https://script.google.com/macros/s/AKfycbxEg6S0FissZWgvDtfAC_vC8_lorn04gqovTrOnlLhb1RTI2Jr22BK10T9zJZP_HgGpFw/exec';
+const tenTiet = k => { const [d, b, t] = k.split('|'); return `Thứ ${d} tiết ${t}`; };
+async function gui(xoa) {
+  const ma = $('#maGui').value.trim(), tt = $('#ttGui');
+  if (!cfg.gv) { bao('Thầy cô nhập tên ở bước 2 trước.'); return; }
+  if (ma.length < 4) { bao('Mã phải có ít nhất 4 số hoặc chữ.'); $('#maGui').focus(); return; }
+  if (!xoa && !dsAI().some(l => (xep[l] || []).length)) { bao('Chưa có tiết AI nào để đưa lên.'); return; }
+  if (xoa && !confirm('Gỡ thời khóa biểu của ' + cfg.gv + ' khỏi trang?')) return;
+  const data = {gv: cfg.gv, ma, xoa: !!xoa, soTiet: cfg.soTiet, tong: cfg.tong || 12, xep: {}};
+  for (const l of dsAI()) data.xep[l] = (xep[l] || []).slice().sort();
+  tt.textContent = 'Đang gửi…';
+  try {
+    const res = await fetch(MAY, {method: 'POST', body: JSON.stringify(data)});
+    const kq = await res.json();
+    if (!kq.ok) { tt.textContent = kq.loi || 'Không gửi được.'; bao(tt.textContent); return; }
+    tt.textContent = xoa ? 'Đã gỡ thời khóa biểu của ' + cfg.gv + '.' : 'Đã đưa lên lúc ' + new Date().toLocaleTimeString('vi-VN') + '. Mọi người mở trang này là thấy.';
+    bao(tt.textContent); taiDaXep();
+  } catch (e) { tt.textContent = 'Không kết nối được. Thầy cô kiểm tra mạng rồi thử lại.'; bao(tt.textContent); }
+}
+$('#guiLen').addEventListener('click', () => gui(false));
+$('#goXuong').addEventListener('click', () => gui(true));
+async function taiDaXep() {
+  const tt = $('#ttDaXep'), ds = $('#dsDaXep');
+  tt.textContent = 'Đang tải…';
+  try {
+    const kq = await (await fetch(MAY + '?t=' + Date.now())).json();
+    const dsGV = (kq.ds || []).filter(x => x.gv);
+    if (!dsGV.length) { tt.textContent = 'Chưa có thầy cô nào đưa thời khóa biểu lên.'; ds.innerHTML = ''; return; }
+    tt.textContent = `${dsGV.length} thầy cô đã đưa lên. Bấm "Tải lại" để xem bản mới nhất.`;
+    const o = {}, lopB = {S: new Set(), C: new Set()};
+    for (const g of dsGV) for (const [l, ks] of Object.entries(g.xep || {})) for (const k of ks) {
+      const b = k.split('|')[1]; lopB[b].add(l); o[l + '#' + k] = g.gv;
+    }
+    let h = '<div class="hang" style="align-items:stretch;margin-bottom:16px">' + dsGV.map(g => {
+      const luc = g.luc ? new Date(g.luc).toLocaleString('vi-VN') : '';
+      const dong = Object.entries(g.xep || {}).map(([l, ks]) => `<li><b>${esc(l)}</b>: ${ks.map(tenTiet).join(', ') || 'chưa xếp'}</li>`).join('');
+      return `<div class="lop" style="display:block;flex:1 1 260px"><div style="font-size:17px">${esc(g.gv)}</div><ul style="margin:6px 0;padding-left:18px;font-weight:600">${dong}</ul><small class="tt">Cập nhật: ${esc(luc)}</small></div>`;
+    }).join('') + '</div>';
+    for (const b of ['S', 'C']) {
+      const lb = [...lopB[b]].sort((a, c) => soLop(a).localeCompare(soLop(c)));
+      if (!lb.length) continue;
+      h += `<h3 style="margin:14px 0 8px">Môn AI trái buổi – buổi ${TEN_BUOI[b]}</h3><div class="cuon"><table><thead><tr><th scope="col">Thứ</th><th scope="col">Tiết</th>${lb.map(l => `<th scope="col">${l}</th>`).join('')}</tr></thead><tbody>`;
+      for (const d of ['Hai', 'Ba', 'Tư', 'Năm', 'Sáu']) for (let t = 2; t <= 4; t++) {
+        h += `<tr>${t === 2 ? `<th scope="row" rowspan="3">${d}</th>` : ''}<td>${t}</td>` + lb.map(l => { const g = o[l + '#' + d + '|' + b + '|' + t]; return g ? `<td style="background:var(--ai);color:#fff;font-weight:800">AI<br><small>${esc(g)}</small></td>` : '<td></td>'; }).join('') + '</tr>';
+      }
+      h += '</tbody></table></div>';
+    }
+    ds.innerHTML = h;
+  } catch (e) { tt.textContent = 'Chưa tải được danh sách. Thầy cô kiểm tra mạng rồi bấm "Tải lại".'; }
+}
+$('#taiLai').addEventListener('click', taiDaXep);
+taiDaXep();
 veHet();
 </script>
 </body>
