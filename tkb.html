@@ -70,7 +70,7 @@ th{background:var(--old);font-size:14px}
 @keyframes chay{to{transform:translateX(-100%)}}
 @media(prefers-reduced-motion:reduce){.chay span{animation:none;padding-left:16px}.toast{transition:none}}
 footer{padding:26px 0 40px;color:var(--soft);font-size:14px;text-align:center}
-@media print{header,.card:not(#in),footer,.toast,.noin{display:none!important}body{background:#fff;color:#000}#in{box-shadow:none;padding:0}th,td{border-color:#888}}
+@media print{header,.card:not(#in):not(#xem),footer,.toast,.noin{display:none!important}body{background:#fff;color:#000}#in{box-shadow:none;padding:0}th,td{border-color:#888}}
 </style>
 </head>
 <body>
@@ -82,6 +82,17 @@ footer{padding:26px 0 40px;color:var(--soft);font-size:14px;text-align:center}
 <main class="wrap">
 <h1>Xếp thời khóa biểu trái buổi môn Giáo dục AI</h1>
 <p class="lead">Tải thời khóa biểu của trường lên, chọn lớp mình dạy, rồi bấm vào ô trống để đặt tiết AI. Tiết AI trái buổi chỉ đặt ở tiết 2, 3, 4 và né giờ Tin học để có phòng máy. Trang tự báo khi lớp đã đủ 7 tiết trong ngày, khi trùng GDTC, Tin học, Giáo dục địa phương hay khi thầy cô đang có tiết ở lớp khác.</p>
+
+<section class="card" id="xem" aria-labelledby="b0">
+ <div class="hang" style="justify-content:space-between">
+  <h2 id="b0" style="margin:0">📅 Thời khóa biểu đã xếp của các thầy cô</h2>
+  <div class="hang noin"><button class="btn r" id="moXem" aria-expanded="false" aria-controls="khungXem">Xem thời khóa biểu</button><button class="btn w an" id="taiLai">Tải lại</button></div>
+ </div>
+ <div id="khungXem" class="an">
+  <p class="tt" id="ttDaXep" style="margin:12px 0">Đang tải…</p>
+  <div id="dsDaXep"></div>
+ </div>
+</section>
 
 <section class="card" aria-labelledby="b1">
  <h2 id="b1"><span class="buoc">1</span>Tải thời khóa biểu của trường</h2>
@@ -153,11 +164,6 @@ footer{padding:26px 0 40px;color:var(--soft);font-size:14px;text-align:center}
  <p class="tt" id="ttGui" style="margin:10px 0 0" role="status"></p>
 </section>
 
-<section class="card" id="daXep" aria-labelledby="b6">
- <div class="hang" style="justify-content:space-between"><h2 id="b6" style="margin:0">Thời khóa biểu đã xếp của các thầy cô</h2><button class="btn w noin" id="taiLai">Tải lại</button></div>
- <p class="tt" id="ttDaXep" style="margin:8px 0 12px">Đang tải…</p>
- <div id="dsDaXep"></div>
-</section>
 </main>
 <footer><div class="wrap"><p><strong>Trường TH&amp;THCS Đa Phước</strong> · Chuyên đề Giáo dục AI</p><p>Trang web được thiết kế bởi Thầy Tống Phước Khải – Giáo viên Trường TH&amp;THCS Đa Phước – Vĩnh Hậu – An Giang</p></div></footer>
 <div class="toast" id="toast" role="status"></div>
@@ -559,7 +565,16 @@ async function taiDaXep() {
   } catch (e) { tt.textContent = 'Chưa tải được danh sách. Thầy cô kiểm tra mạng rồi bấm "Tải lại".'; }
 }
 $('#taiLai').addEventListener('click', taiDaXep);
-taiDaXep();
+function moXem(mo) {
+  const k = $('#khungXem'), nut = $('#moXem');
+  if (mo === undefined) mo = k.classList.contains('an');
+  k.classList.toggle('an', !mo); $('#taiLai').classList.toggle('an', !mo);
+  nut.textContent = mo ? 'Ẩn thời khóa biểu' : 'Xem thời khóa biểu';
+  nut.setAttribute('aria-expanded', mo);
+  if (mo) taiDaXep();
+}
+$('#moXem').addEventListener('click', () => moXem());
+if (location.hash === '#xem') { moXem(true); $('#xem').scrollIntoView(); }
 veHet();
 </script>
 </body>
