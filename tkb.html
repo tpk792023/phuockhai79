@@ -117,7 +117,7 @@ footer{padding:26px 0 40px;color:var(--soft);font-size:14px;text-align:center}
   <label style="display:flex;gap:8px;align-items:center;font-weight:700;font-size:14px;max-width:300px"><input type="checkbox" id="lanLuot" checked> Học lần lượt từng lớp (mỗi lớp một đợt, dùng chung các ô trống)</label>
   <label class="f" style="width:190px">Ngày bắt đầu đợt 1<input type="date" id="batDau"></label>
   <label style="display:flex;gap:8px;align-items:center;font-weight:700;font-size:14px;max-width:300px"><input type="checkbox" id="lien" checked> Dạy 2 tiết liền nhau trong một buổi</label>
-  <label style="display:flex;gap:8px;align-items:center;font-weight:700;font-size:14px;max-width:300px"><input type="checkbox" id="chungTin" checked> Né giờ Tin học của các lớp để có phòng máy dạy AI</label>
+  <label style="display:flex;gap:8px;align-items:center;font-weight:700;font-size:14px;max-width:300px"><input type="checkbox" id="chungTin"> Né giờ Tin học của các lớp để có phòng máy dạy AI (chỉ bật khi trường thiếu phòng máy)</label>
  </div>
  <p class="bao" id="soTuan" style="margin:0 0 12px"></p>
  <p class="tt" style="margin:0 0 8px">Gõ lớp vào ô trên hoặc bấm chọn lớp bên dưới. Tên phải ghi đúng như trong thời khóa biểu của trường để trang biết giờ nào thầy cô đang bận dạy lớp khác.</p>
@@ -174,8 +174,8 @@ const NGAY = ['Hai','Ba','Tư','Năm','Sáu','Bảy'];
 const TEN_BUOI = {S:'sáng', C:'chiều'};
 const TRAI = /^(GDTC|TD|THỂ DỤC|TIN|GDĐP|GD ?ĐP|GIÁO DỤC ĐỊA PHƯƠNG|GDDP)/i;
 let lich = JSON.parse(localStorage.getItem('tkb_lich') || 'null');
-let cfg = JSON.parse(localStorage.getItem('tkb_cfg') || 'null') || {tong:12, soTiet:2, lien:true, soPhong:1, gv:'', chungTin:true, lop:{}};
-if (!cfg.phongV2) { cfg.chungTin = true; cfg.phongV2 = 1; }
+let cfg = JSON.parse(localStorage.getItem('tkb_cfg') || 'null') || {tong:12, soTiet:2, lien:true, soPhong:1, gv:'', chungTin:false, lop:{}};
+if (!cfg.phongV3) { cfg.chungTin = false; cfg.phongV3 = 1; }
 if (cfg.lanLuot === undefined) { cfg.lanLuot = true; cfg.dot = {}; }
 cfg.dot = cfg.dot || {};
 if (cfg.lien === undefined) { cfg.lien = true; cfg.soTiet = 2; }
@@ -309,6 +309,16 @@ function lyDo(l, k, boQuaDu) {
   return '';
 }
 
+function kiemLai() {
+  let bo = 0;
+  if (!lich) return 0;
+  for (const l of dsAI()) {
+    const cu = xep[l] || [], giu = [];
+    xep[l] = giu;
+    for (const k of cu) { if (!lyDo(l, k, true)) giu.push(k); else bo++; }
+  }
+  return bo;
+}
 const ngayDung = () => lich.ngay.filter(d => d !== 'Bảy');
 for (const l in xep) xep[l] = xep[l].filter(k => !k.startsWith('Bảy|') && +k.split('|')[2] >= 2 && +k.split('|')[2] <= 4).filter((k, i, a) => a.indexOf(k) === i); delete cfg.thuBay;
 const lienNhau = () => cfg.lien && cfg.soTiet >= 2;
@@ -431,6 +441,7 @@ $('#khuCaiDat').addEventListener('change', e => {
   if (t.id === 'lanLuot') cfg.lanLuot = t.checked;
   if (t.id === 'batDau') cfg.batDau = t.value;
   if (t.id === 'lien') { cfg.lien = t.checked; xep = {}; bao('Đã đổi cách xếp, thầy cô xếp lại tiết AI nhé.'); }
+  if (['gvMacDinh', 'chungTin', 'soPhong', 'lanLuot'].includes(t.id)) { const bo = kiemLai(); if (bo) bao('Em bỏ ' + bo + ' tiết không còn hợp lệ. Thầy cô bấm "Tự xếp giúp tất cả lớp" để xếp lại.'); }
   veLai();
 });
 $('#khuXep').addEventListener('change', e => {
@@ -582,7 +593,7 @@ function moXem(mo) {
 }
 $('#moXem').addEventListener('click', () => moXem());
 if (location.hash === '#xem') $('#xem').scrollIntoView();
-veHet();
+kiemLai(); veHet();
 </script>
 </body>
 </html>
