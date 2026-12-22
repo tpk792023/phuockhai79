@@ -235,7 +235,7 @@ render();
 const KEY = f => f.split('/').pop().replace(/\.[^.]+$/, '').replace(/[ _-]*(BaiGiang|Bai[ _-]?giang|PhieuHocTap|Phieu[ _-]?hoc[ _-]?tap)$/i, '');
 const META = Object.fromEntries(D0.map(d => [KEY(d.pptx || d.docx), d]));
 function tuTen(k) {
-  const m = k.match(/Bai[ _-]?(\d+)[ _-]*(.*)$/i) || k.match(/Bài[ _-]?(\d+)[ _-.]*(.*)$/i);
+  const m = k.match(/Bai[ _-]?(\d+)[ _-]*(.*)$/i) || k.match(/Bài[ _-]?(\d+)[ _.-]*(.*)$/i);
   let ten = (m ? m[2] : k.replace(/^Lop\d+[ _-]*Tiet\d+[ _-]*/i, '')).replace(/[_]+/g, ' ');
   if (!/\s/.test(ten)) ten = ten.replace(/([a-z0-9])([A-Z])/g, '$1 $2');
   return {so: m ? 'Bài ' + +m[1] : '', ten: ten.trim() || k};
