@@ -303,7 +303,7 @@ function lyDo(l, k, boQuaDu) {
 }
 
 const ngayDung = () => lich.ngay.filter(d => d !== 'Bảy');
-for (const l in xep) xep[l] = xep[l].filter(k => !k.startsWith('Bảy|') && +k.split('|')[2] >= 2 && +k.split('|')[2] <= 4); delete cfg.thuBay;
+for (const l in xep) xep[l] = xep[l].filter(k => !k.startsWith('Bảy|') && +k.split('|')[2] >= 2 && +k.split('|')[2] <= 4).filter((k, i, a) => a.indexOf(k) === i); delete cfg.thuBay;
 const lienNhau = () => cfg.lien && cfg.soTiet >= 2;
 const khoi = (k, n) => { const [d, b, t] = k.split('|'); return lienNhau() ? [k, d + '|' + b + '|' + (+t + 1)] : [k]; };
 function thu(l, keys, bo = []) {
@@ -460,13 +460,13 @@ function xepLop(l) {
       let keys = khoi(k);
       if (keys.length > con) keys = [k];
       if (keys.length > 1 && t + 1 > (lich.tiet[b] || 5)) continue;
-      if (thu(l, keys)) continue;
+      if (keys.some(x => ds.includes(x)) || thu(l, keys)) continue;
       oThu.push([(ds.some(x => x.startsWith(d + '|')) ? 10 : 0) + tietNgay(l, d) * 0.5, keys]);
     }
     if (!oThu.length && lienNhau()) {
       for (const d of ngayDung()) for (let t = 1; t <= (lich.tiet[b] || 5); t++) {
         const k = d + '|' + b + '|' + t;
-        if (thu(l, [k])) continue;
+        if (ds.includes(k) || thu(l, [k])) continue;
         oThu.push([(ds.some(x => x.startsWith(d + '|')) ? 10 : 0) + tietNgay(l, d) * 0.5, [k]]);
       }
       if (oThu.length) tach = true;
@@ -574,7 +574,7 @@ function moXem(mo) {
   if (mo) taiDaXep();
 }
 $('#moXem').addEventListener('click', () => moXem());
-if (location.hash === '#xem') { moXem(true); $('#xem').scrollIntoView(); }
+if (location.hash === '#xem') $('#xem').scrollIntoView();
 veHet();
 </script>
 </body>
