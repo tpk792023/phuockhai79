@@ -100,6 +100,8 @@ footer p{margin:4px 0}
 .chay span{display:inline-block;padding-left:100%;animation:chay 22s linear infinite}
 .chay:hover span{animation-play-state:paused}
 @keyframes chay{to{transform:translateX(-100%)}}
+.tkbt{border-collapse:collapse;width:100%;font-size:14px}.tkbt th,.tkbt td{border:1px solid var(--line);padding:6px;text-align:center}.tkbt th{background:var(--band)}
+.tkbt td.ai{background:var(--blue);color:#fff;font-weight:800}.tkbgv{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.tkbgv div{flex:1 1 240px;border:2px solid var(--line);border-radius:16px;padding:10px 14px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.toast{transition:none}.chay span{animation:none;padding-left:16px}}
 </style>
 <link rel="icon" href="anh/logo-truong.png">
@@ -110,7 +112,7 @@ footer p{margin:4px 0}
   <img src="anh/logo-truong.png" width="48" height="48" alt="Logo Trường TH&amp;THCS Đa Phước">
   <span><b>ĐA PHƯỚC</b> <i>AI</i><small>Trường TH&amp;THCS Đa Phước</small></span>
  </a>
- <nav><a href="#tai-lieu">Tài liệu</a><a href="#cach-dung">Cách dùng</a><a href="#ppct">Kế hoạch 12 tiết</a><a href="tkb.html">Thời khóa biểu</a></nav>
+ <nav><a href="#tai-lieu">Tài liệu</a><a href="#cach-dung">Cách dùng</a><a href="#ppct">Kế hoạch 12 tiết</a><a href="#tkb">Thời khóa biểu</a></nav>
 </div><div class="chay" role="note"><span>✨ Trang web được thiết kế bởi Thầy Tống Phước Khải – Giáo viên Trường TH&amp;THCS Đa Phước – Vĩnh Hậu – An Giang ✨</span></div></header>
 
 <main>
@@ -134,6 +136,19 @@ footer p{margin:4px 0}
    </div>
   </div>
   <img class="scene" src="anh/truong-da-phuoc.jpg" alt="Trường Tiểu học và Trung học cơ sở Đa Phước, xã Vĩnh Hậu" width="1600" height="533" loading="lazy">
+ </div>
+</section>
+
+<section id="tkb" style="padding-top:0">
+ <div class="wrap">
+  <div class="card">
+   <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+    <h2 style="margin:0">📅 Thời khóa biểu trái buổi môn Giáo dục AI</h2>
+    <a class="btn blue" href="tkb.html" style="font-size:15px;min-height:42px;padding:10px 18px">Xếp thời khóa biểu của tôi</a>
+   </div>
+   <p class="sub" id="tkbTT" style="margin:10px 0 14px">Đang tải…</p>
+   <div id="tkbDS"></div>
+  </div>
  </div>
 </section>
 
@@ -317,6 +332,32 @@ document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.da
 $('#q').addEventListener('input', e => { st.q = e.target.value; render(); });
 addEventListener('claude:export', e => e.detail.setRows('#list', D.map(d => ({'Lớp': d.lop, 'Tiết': d.tiet, 'Bài': d.so + '. ' + d.ten, 'Bài giảng': d.pptx, 'Phiếu': d.docx, 'Giáo án': d.ga || ''}))));
 }
+
+/* Thời khóa biểu môn AI đã đưa lên */
+(async () => {
+  const MAY = 'https://script.google.com/macros/s/AKfycbxEg6S0FissZWgvDtfAC_vC8_lorn04gqovTrOnlLhb1RTI2Jr22BK10T9zJZP_HgGpFw/exec';
+  const tt = document.getElementById('tkbTT'), box = document.getElementById('tkbDS');
+  const e = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const so = l => l.replace(/^(\d+)A(\d+)$/, (m, k, n) => k.padStart(2, '0') + n.padStart(2, '0'));
+  try {
+    const kq = await (await fetch(MAY + '?t=' + Date.now())).json();
+    const ds = (kq.ds || []).filter(x => x.gv);
+    if (!ds.length) { tt.textContent = 'Chưa có thầy cô nào đưa thời khóa biểu lên. Bấm "Xếp thời khóa biểu của tôi" để xếp và đưa lên.'; return; }
+    tt.textContent = ds.length + ' thầy cô đã đưa thời khóa biểu lên. Tiết AI học trái buổi, từ tiết 2 đến tiết 4.';
+    const o = {}, lb = {S: new Set(), C: new Set()};
+    for (const g of ds) for (const [l, ks] of Object.entries(g.xep || {})) for (const k of ks) { lb[k.split('|')[1]].add(l); o[l + '#' + k] = g.gv; }
+    let h = '<div class="tkbgv">' + ds.map(g => `<div><b>${e(g.gv)}</b><br>${Object.entries(g.xep || {}).map(([l, ks]) => `<b>${e(l)}</b>: ${ks.map(k => { const [d, , t] = k.split('|'); return 'Thứ ' + d + ' tiết ' + t; }).join(', ')}`).join('<br>')}<br><small style="color:var(--soft)">Cập nhật: ${g.luc ? new Date(g.luc).toLocaleString('vi-VN') : ''}</small></div>`).join('') + '</div>';
+    for (const [b, ten] of [['S', 'sáng'], ['C', 'chiều']]) {
+      const ls = [...lb[b]].sort((a, c) => so(a).localeCompare(so(c)));
+      if (!ls.length) continue;
+      h += `<h3 style="margin:12px 0 8px">Buổi ${ten}</h3><div style="overflow-x:auto"><table class="tkbt"><thead><tr><th scope="col">Thứ</th><th scope="col">Tiết</th>${ls.map(l => `<th scope="col">${l}</th>`).join('')}</tr></thead><tbody>`;
+      for (const d of ['Hai', 'Ba', 'Tư', 'Năm', 'Sáu']) for (let t = 2; t <= 4; t++)
+        h += `<tr>${t === 2 ? `<th scope="row" rowspan="3">${d}</th>` : ''}<td>${t}</td>${ls.map(l => { const g = o[l + '#' + d + '|' + b + '|' + t]; return g ? `<td class="ai">AI<br><small>${e(g)}</small></td>` : '<td></td>'; }).join('')}</tr>`;
+      h += '</tbody></table></div>';
+    }
+    box.innerHTML = h;
+  } catch (err) { tt.textContent = 'Chưa tải được thời khóa biểu. Thầy cô tải lại trang sau ít phút.'; }
+})();
 </script>
 </body>
 </html>

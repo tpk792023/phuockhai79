@@ -81,7 +81,7 @@ footer{padding:26px 0 40px;color:var(--soft);font-size:14px;text-align:center}
 
 <main class="wrap">
 <h1>Xếp thời khóa biểu trái buổi môn Giáo dục AI</h1>
-<p class="lead">Tải thời khóa biểu của trường lên, chọn lớp mình dạy, rồi bấm vào ô trống để đặt tiết AI. Tiết AI trái buổi chỉ đặt ở tiết 2, 3, 4. Trang tự báo khi lớp đã đủ 7 tiết trong ngày, khi trùng GDTC, Tin học, Giáo dục địa phương hay khi thầy cô đang có tiết ở lớp khác.</p>
+<p class="lead">Tải thời khóa biểu của trường lên, chọn lớp mình dạy, rồi bấm vào ô trống để đặt tiết AI. Tiết AI trái buổi chỉ đặt ở tiết 2, 3, 4 và né giờ Tin học để có phòng máy. Trang tự báo khi lớp đã đủ 7 tiết trong ngày, khi trùng GDTC, Tin học, Giáo dục địa phương hay khi thầy cô đang có tiết ở lớp khác.</p>
 
 <section class="card" aria-labelledby="b1">
  <h2 id="b1"><span class="buoc">1</span>Tải thời khóa biểu của trường</h2>
@@ -104,7 +104,7 @@ footer{padding:26px 0 40px;color:var(--soft);font-size:14px;text-align:center}
   <label class="f" style="width:150px">Số tiết AI / tuần<input type="number" id="soTiet" min="1" max="5" value="2"></label>
   <label class="f" style="width:150px">Số phòng máy<input type="number" id="soPhong" min="1" max="10" value="1"></label>
   <label style="display:flex;gap:8px;align-items:center;font-weight:700;font-size:14px;max-width:300px"><input type="checkbox" id="lien" checked> Dạy 2 tiết liền nhau trong một buổi</label>
-  <label style="display:flex;gap:8px;align-items:center;font-weight:700;font-size:14px;max-width:300px"><input type="checkbox" id="chungTin"> Tiết AI học ở phòng máy, dùng chung với tiết Tin học</label>
+  <label style="display:flex;gap:8px;align-items:center;font-weight:700;font-size:14px;max-width:300px"><input type="checkbox" id="chungTin" checked> Né giờ Tin học của các lớp để có phòng máy dạy AI</label>
  </div>
  <p class="bao" id="soTuan" style="margin:0 0 12px"></p>
  <p class="tt" style="margin:0 0 8px">Gõ lớp vào ô trên hoặc bấm chọn lớp bên dưới. Tên phải ghi đúng như trong thời khóa biểu của trường để trang biết giờ nào thầy cô đang bận dạy lớp khác.</p>
@@ -166,7 +166,8 @@ const NGAY = ['Hai','Ba','Tư','Năm','Sáu','Bảy'];
 const TEN_BUOI = {S:'sáng', C:'chiều'};
 const TRAI = /^(GDTC|TD|THỂ DỤC|TIN|GDĐP|GD ?ĐP|GIÁO DỤC ĐỊA PHƯƠNG|GDDP)/i;
 let lich = JSON.parse(localStorage.getItem('tkb_lich') || 'null');
-let cfg = JSON.parse(localStorage.getItem('tkb_cfg') || 'null') || {tong:12, soTiet:2, lien:true, soPhong:1, gv:'', chungTin:false, lop:{}};
+let cfg = JSON.parse(localStorage.getItem('tkb_cfg') || 'null') || {tong:12, soTiet:2, lien:true, soPhong:1, gv:'', chungTin:true, lop:{}};
+if (!cfg.phongV2) { cfg.chungTin = true; cfg.phongV2 = 1; }
 if (cfg.lien === undefined) { cfg.lien = true; cfg.soTiet = 2; }
 let xep = JSON.parse(localStorage.getItem('tkb_xep') || '{}');
 let lopDang = null;
@@ -277,7 +278,7 @@ function lyDo(l, k, boQuaDu) {
     if ((xep[x] || []).includes(k)) phong++;
     else if (cfg.chungTin && X.o[k] && /^tin/i.test(X.o[k].mon)) phong++;
   }
-  if (phong >= cfg.soPhong) return 'Phòng máy đã có lớp học';
+  if (phong >= cfg.soPhong) { const x = Object.entries(lich.lop).find(([, X]) => X.o[k] && /^tin/i.test(X.o[k].mon)); return x ? 'Phòng máy: lớp ' + x[0] + ' học Tin' : 'Phòng máy đã có lớp AI'; }
   return '';
 }
 
