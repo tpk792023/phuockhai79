@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xếp thời khóa biểu trái buổi môn AI – TH&amp;THCS Đa Phước</title>
+<link rel="icon" href="anh/logo-truong.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<style>
+:root{color-scheme:light dark;
+--ink:light-dark(#1d3c6e,#e6efff);--soft:light-dark(#4a5f80,#b6c5de);--bg:light-dark(#f3faff,#0f1c33);
+--card:light-dark(#fff,#16284a);--line:light-dark(#d8e6f3,#2a416a);--red:#d93d52;--blue:#1c68bf;
+--ok:light-dark(#e4f7eb,#12302a);--okb:light-dark(#3aa36a,#5fd394);--no:light-dark(#fbeef0,#3a1c24);
+--old:light-dark(#eef2f7,#22355a);--ai:light-dark(#1c68bf,#4d97ea);--sun:light-dark(#fff4cc,#3a3016)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:10;background:var(--card);box-shadow:0 2px 0 var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;font-weight:900;font-size:24px}
+.logo b{color:var(--blue)}.logo i{font-style:normal;color:var(--red)}
+.logo small{display:block;font-size:12px;font-weight:700;color:var(--soft);line-height:1}
+nav{display:flex;gap:22px;flex-wrap:wrap}nav a{text-decoration:none;color:inherit;font-weight:700;padding:8px 0}nav a:hover{color:var(--blue)}
+h1{font-size:clamp(26px,4vw,38px);margin:28px 0 4px;line-height:1.2;text-wrap:balance}
+h2{font-size:22px;margin:0 0 12px}
+.lead{color:var(--soft);margin:0 0 20px;max-width:70ch}
+.card{background:var(--card);border-radius:22px;padding:22px;box-shadow:0 4px 18px rgb(29 60 110/.08);margin-bottom:20px}
+.buoc{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font-weight:900;margin-right:8px;font-size:15px}
+.btn{font:inherit;font-weight:800;border:0;border-radius:999px;padding:10px 18px;cursor:pointer;background:var(--blue);color:#fff}
+.btn.w{background:var(--old);color:var(--ink)}.btn.r{background:var(--red)}
+.btn:focus-visible,.o:focus-visible,input:focus-visible{outline:3px solid #f5b800;outline-offset:2px}
+.hang{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.drop{border:2px dashed var(--line);border-radius:18px;padding:22px;text-align:center;cursor:pointer}
+.drop.on{border-color:var(--blue);background:var(--ok)}
+.tt{color:var(--soft);font-size:14px}
+label.f{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:14px}
+input[type=number],input[type=text]{font:inherit;padding:8px 10px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);width:100%}
+.lops{display:flex;flex-wrap:wrap;gap:8px}
+.lop{display:flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:14px;padding:6px 10px;font-weight:800}
+.lop.chon{border-color:var(--blue);background:var(--ok)}
+.lop input[type=text]{width:90px;padding:4px 8px;font-size:14px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tab{font:inherit;font-weight:800;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 16px;cursor:pointer}
+.tab[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.cuon{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid var(--line);padding:6px;text-align:center;vertical-align:middle}
+th{background:var(--old);font-size:14px}
+.o{display:block;width:100%;min-height:52px;border-radius:10px;border:0;font:inherit;font-size:14px;font-weight:700;cursor:pointer;padding:4px}
+.o.trong{background:var(--ok);color:var(--okb)}
+.o.trong:hover{outline:2px solid var(--okb)}
+.o.cam{background:var(--no);color:var(--soft);cursor:not-allowed;font-weight:600;font-size:12.5px}
+.o.cu{background:var(--old);color:var(--ink);cursor:default}
+.o.ai{background:var(--ai);color:#fff}
+.o small{display:block;font-weight:600;opacity:.85}
+.tong td{font-weight:800}
+.vuot{color:var(--red)}
+.chu{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;margin:10px 0 0}
+.chu span{display:inline-flex;align-items:center;gap:6px}.chu i{width:16px;height:16px;border-radius:5px;display:inline-block}
+.bao{background:var(--sun);border-radius:14px;padding:10px 14px;margin:12px 0 0;font-weight:700}
+.an{display:none}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:#1d3c6e;color:#fff;padding:12px 20px;border-radius:14px;font-weight:700;transition:transform .25s;z-index:30;max-width:92vw}
+.toast.hien{transform:translateX(-50%)}
+.chay{background:var(--blue);color:#fff;overflow:hidden;white-space:nowrap;font-weight:800;font-size:15px;padding:7px 0}
+.chay span{display:inline-block;padding-left:100%;animation:chay 22s linear infinite}
+.chay:hover span{animation-play-state:paused}
+@keyframes chay{to{transform:translateX(-100%)}}
+@media(prefers-reduced-motion:reduce){.chay span{animation:none;padding-left:16px}.toast{transition:none}}
+footer{padding:26px 0 40px;color:var(--soft);font-size:14px;text-align:center}
+@media print{header,.card:not(#in),footer,.toast,.noin{display:none!important}body{background:#fff;color:#000}#in{box-shadow:none;padding:0}th,td{border-color:#888}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <a class="logo" href="index.html" aria-label="Về trang học liệu"><img src="anh/logo-truong.png" width="48" height="48" alt="Logo Trường TH&amp;THCS Đa Phước"><span><b>ĐA PHƯỚC</b> <i>AI</i><small>Trường TH&amp;THCS Đa Phước</small></span></a>
+ <nav><a href="index.html#tai-lieu">Tài liệu</a><a href="index.html#cach-dung">Cách dùng</a><a href="tkb.html" aria-current="page">Thời khóa biểu</a></nav>
+</div><div class="chay" role="note"><span>✨ Trang web được thiết kế bởi Thầy Tống Phước Khải – Giáo viên Trường TH&amp;THCS Đa Phước – Vĩnh Hậu – An Giang ✨</span></div></header>
+
+<main class="wrap">
+<h1>Xếp thời khóa biểu trái buổi môn Giáo dục AI</h1>
+<p class="lead">Tải thời khóa biểu của trường lên, chọn lớp mình dạy, rồi bấm vào ô trống để đặt tiết AI. Trang tự báo khi lớp đã đủ 7 tiết trong ngày, khi trùng GDTC, Tin học, Giáo dục địa phương hay khi thầy cô đang có tiết ở lớp khác.</p>
+
+<section class="card" aria-labelledby="b1">
+ <h2 id="b1"><span class="buoc">1</span>Tải thời khóa biểu của trường</h2>
+ <label class="drop" id="drop">
+  <input type="file" id="tep" accept=".xls,.xlsx" class="an">
+  <strong>Bấm vào đây để chọn tệp Excel thời khóa biểu</strong><br>
+  <span class="tt">hoặc kéo tệp thả vào khung này. Tệp gồm các trang: buổi sáng, buổi chiều và trái buổi.</span>
+ </label>
+ <p class="tt" id="ttTep">Chưa có thời khóa biểu. Tệp chỉ được đọc trên máy này, không gửi đi đâu.</p>
+</section>
+
+<section class="card an" id="khuCaiDat" aria-labelledby="b2">
+ <h2 id="b2"><span class="buoc">2</span>Thầy cô nhập tên và lớp mình dạy</h2>
+ <div class="hang" style="margin-bottom:14px;align-items:flex-end">
+  <label class="f" style="width:240px">Tên thầy cô (ghi như trong TKB)<input type="text" id="gvMacDinh" placeholder="Ví dụ: Khải"></label>
+  <label class="f" style="flex:1 1 260px">Lớp dạy môn AI<input type="text" id="goLop" placeholder="Ví dụ: 8A1, 8A2, 8A3"></label>
+ </div>
+ <div class="hang" style="margin-bottom:14px">
+  <label class="f" style="width:150px">Tổng số tiết AI mỗi lớp<input type="number" id="tongTiet" min="1" max="70" value="12"></label>
+  <label class="f" style="width:150px">Số tiết AI / tuần<input type="number" id="soTiet" min="1" max="5" value="1"></label>
+  <label class="f" style="width:150px">Số phòng máy<input type="number" id="soPhong" min="1" max="10" value="1"></label>
+  <label style="display:flex;gap:8px;align-items:center;font-weight:700;font-size:14px;max-width:300px"><input type="checkbox" id="chungTin"> Tiết AI học ở phòng máy, dùng chung với tiết Tin học</label>
+ </div>
+ <p class="bao" id="soTuan" style="margin:0 0 12px"></p>
+ <p class="tt" style="margin:0 0 8px">Gõ lớp vào ô trên hoặc bấm chọn lớp bên dưới. Tên phải ghi đúng như trong thời khóa biểu của trường để trang biết giờ nào thầy cô đang bận dạy lớp khác.</p>
+ <div class="lops" id="dsLop"></div>
+</section>
+
+<section class="card an" id="khuXep" aria-labelledby="b3">
+ <h2 id="b3"><span class="buoc">3</span>Đặt tiết AI cho từng lớp</h2>
+ <div class="tabs" id="tabLop" role="group" aria-label="Chọn lớp"></div>
+ <p class="tt" id="ttLop" style="margin:0 0 10px"></p>
+ <div class="cuon" id="luoi"></div>
+ <div class="chu">
+  <span><i style="background:var(--ok);outline:2px solid var(--okb)"></i>Còn trống, bấm để đặt</span>
+  <span><i style="background:var(--ai)"></i>Tiết AI đã đặt (bấm để bỏ)</span>
+  <span><i style="background:var(--old)"></i>Môn trái buổi đã có</span>
+  <span><i style="background:var(--no)"></i>Không đặt được</span>
+ </div>
+ <div class="hang noin" style="margin-top:16px">
+  <button class="btn" id="tuXep">Tự xếp giúp tất cả lớp</button>
+  <button class="btn w" id="xoaLop">Bỏ tiết AI lớp này</button>
+  <button class="btn w" id="xoaHet">Bỏ hết tiết AI</button>
+ </div>
+ <div id="baoXep"></div>
+</section>
+
+<section class="card an" id="in" aria-labelledby="b4">
+ <h2 id="b4"><span class="buoc noin">4</span><span id="tdIn">Thời khóa biểu trái buổi môn AI</span></h2>
+ <p class="tt" id="ttIn" style="margin:0 0 10px"></p>
+ <div class="cuon" id="tongHop"></div>
+ <div class="hang noin" style="margin-top:16px">
+  <button class="btn" id="taiExcel">Tải về Excel</button>
+  <button class="btn w" onclick="print()">In</button>
+ </div>
+</section>
+</main>
+<footer><div class="wrap"><p><strong>Trường TH&amp;THCS Đa Phước</strong> · Chuyên đề Giáo dục AI</p><p>Trang web được thiết kế bởi Thầy Tống Phước Khải – Giáo viên Trường TH&amp;THCS Đa Phước – Vĩnh Hậu – An Giang</p></div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const NGAY = ['Hai','Ba','Tư','Năm','Sáu','Bảy'];
+const TEN_BUOI = {S:'sáng', C:'chiều'};
+const TRAI = /^(GDTC|TD|THỂ DỤC|TIN|GDĐP|GD ?ĐP|GIÁO DỤC ĐỊA PHƯƠNG|GDDP)/i;
+let lich = JSON.parse(localStorage.getItem('tkb_lich') || 'null');
+let cfg = JSON.parse(localStorage.getItem('tkb_cfg') || 'null') || {tong:12, soTiet:1, soPhong:1, gv:'', chungTin:false, lop:{}};
+let xep = JSON.parse(localStorage.getItem('tkb_xep') || '{}');
+let lopDang = null;
+const luu = () => { localStorage.setItem('tkb_cfg', JSON.stringify(cfg)); localStorage.setItem('tkb_xep', JSON.stringify(xep)); };
+const bao = t => { const e = $('#toast'); e.textContent = t; e.classList.add('hien'); clearTimeout(bao.t); bao.t = setTimeout(() => e.classList.remove('hien'), 3200); };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const chuan = s => String(s ?? '').replace(/\s+/g, ' ').trim();
+const cungGV = (a, b) => a && b && a.toLocaleLowerCase('vi') === b.toLocaleLowerCase('vi');
+const soLop = l => l.replace(/^(\d+)A(\d+)$/, (m, k, n) => k.padStart(2, '0') + n.padStart(2, '0'));
+
+/* ---------- Đọc tệp Excel ---------- */
+function docTep(buf) {
+  const wb = XLSX.read(buf, {type:'array'});
+  const kq = {lop:{}, tiet:{S:0, C:0}, ten:''};
+  for (const ten of wb.SheetNames) {
+    const ws = wb.Sheets[ten];
+    const rows = XLSX.utils.sheet_to_json(ws, {header:1, defval:'', raw:false});
+    for (const m of ws['!merges'] || []) {
+      const v = (rows[m.s.r] || [])[m.s.c];
+      for (let r = m.s.r; r <= m.e.r; r++) { rows[r] = rows[r] || []; for (let c = m.s.c; c <= m.e.c; c++) rows[r][c] = v; }
+    }
+    const h = rows.findIndex(r => /^thứ$/i.test(chuan(r[0])) && /^tiết$/i.test(chuan(r[1])));
+    if (h < 0) continue;
+    const tieuDe = rows.slice(0, h).flat().join(' ').toUpperCase();
+    const trai = /TRÁI BUỔI/.test(tieuDe);
+    const buoiTD = /BUỔI CHIỀU/.test(tieuDe) ? 'C' : /BUỔI SÁNG/.test(tieuDe) ? 'S' : '';
+    const dau = rows[h], cot = [];
+    let ctg = -1;
+    dau.forEach((v, c) => { v = chuan(v); if (/^\d+\s*A\s*\d+$/i.test(v)) { const ten = v.replace(/\s/g, '').toUpperCase(); if (!cot.length || cot[cot.length - 1][1] !== ten) cot.push([c, ten]); } if (/thời gian/i.test(v)) ctg = c; });
+    if (!cot.length) continue;
+    let ngay = '';
+    for (let r = h + 1; r < rows.length; r++) {
+      const row = rows[r] || [];
+      const n = chuan(row[0]).replace(/^thứ\s*/i, '');
+      if (n) { const t = NGAY.find(d => d.toLowerCase() === n.toLowerCase()); if (t) ngay = t; else if (!/^\d/.test(n)) ngay = ''; }
+      const tiet = parseInt(chuan(row[1]));
+      if (!ngay || !tiet) continue;
+      const gio = parseInt(chuan(row[ctg]));
+      const buoi = gio ? (gio >= 12 ? 'C' : 'S') : (buoiTD || 'S');
+      kq.tiet[buoi] = Math.max(kq.tiet[buoi], tiet);
+      for (const [c, lop] of cot) {
+        const L = kq.lop[lop] = kq.lop[lop] || {chinh:'', o:{}, gio:{}};
+        if (!trai) L.chinh = buoi;
+        const mon = chuan(row[c]); let gv = chuan(row[c + 1]);
+        const sau = chuan(dau[c + 1]).replace(/\s/g, '').toUpperCase(); if (sau && sau !== lop) gv = '';
+        if (gv === mon) gv = '';
+        const k = ngay + '|' + buoi + '|' + tiet;
+        if (gio) kq.gioBuoi = Object.assign(kq.gioBuoi || {}, {[buoi + tiet]: chuan(row[ctg])});
+        if (mon) L.o[k] = {mon, gv, trai};
+      }
+    }
+  }
+  kq.ngay = NGAY.filter(d => Object.values(kq.lop).some(L => Object.keys(L.o).some(k => k.startsWith(d + '|'))));
+  return kq;
+}
+
+function nhanTep(f) {
+  if (!f) return;
+  if (!window.XLSX) { bao('Chưa tải được bộ đọc Excel. Thầy kiểm tra mạng rồi thử lại.'); return; }
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const kq = docTep(new Uint8Array(r.result));
+      const n = Object.keys(kq.lop).length;
+      if (!n) { bao('Không tìm thấy bảng có cột "Thứ", "Tiết" và tên lớp trong tệp này.'); return; }
+      kq.ten = f.name; kq.luc = new Date().toLocaleString('vi-VN');
+      lich = kq; localStorage.setItem('tkb_lich', JSON.stringify(lich));
+      for (const l of Object.keys(xep)) if (!lich.lop[l]) delete xep[l];
+      luu(); veHet(); bao('Đã đọc thời khóa biểu: ' + n + ' lớp.');
+    } catch (e) { console.error(e); bao('Không đọc được tệp. Thầy thử lưu lại bằng Excel rồi tải lên lần nữa.'); }
+  };
+  r.readAsArrayBuffer(f);
+}
+$('#tep').addEventListener('change', e => nhanTep(e.target.files[0]));
+const drop = $('#drop');
+['dragover','dragenter'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add('on'); }));
+['dragleave','drop'].forEach(t => drop.addEventListener(t, () => drop.classList.remove('on')));
+drop.addEventListener('drop', e => { e.preventDefault(); nhanTep(e.dataTransfer.files[0]); });
+
+/* ---------- Kiểm tra một ô ---------- */
+const buoiTrai = l => lich.lop[l].chinh === 'S' ? 'C' : 'S';
+const dsAI = () => Object.keys(cfg.lop).filter(l => lich && lich.lop[l]).sort((a, b) => soLop(a).localeCompare(soLop(b)));
+function tietNgay(l, ngay) {
+  const L = lich.lop[l];
+  return Object.keys(L.o).filter(k => k.startsWith(ngay + '|')).length + (xep[l] || []).filter(k => k.startsWith(ngay + '|')).length;
+}
+function lyDo(l, k, boQuaDu) {
+  const L = lich.lop[l], [ngay] = k.split('|');
+  if (L.o[k]) return 'Trùng ' + L.o[k].mon;
+  const ds = xep[l] || [];
+  if (ds.includes(k)) return '';
+  if (!boQuaDu && ds.length >= cfg.soTiet) return 'Lớp đã đủ ' + cfg.soTiet + ' tiết AI/tuần';
+  if (tietNgay(l, ngay) - (boQuaDu && ds.length >= cfg.soTiet && ds[0].startsWith(ngay + '|') ? 1 : 0) >= 7) return 'Ngày này lớp đã đủ 7 tiết';
+  const gv = cfg.lop[l];
+  if (!gv) return 'Thầy cô nhập tên ở bước 2';
+  {
+    for (const [x, X] of Object.entries(lich.lop)) {
+      const o = X.o[k];
+      if (o && cungGV(o.gv, gv)) return gv + ' đang dạy ' + o.mon + ' lớp ' + x;
+      if (x !== l && (xep[x] || []).includes(k) && cungGV(cfg.lop[x], gv)) return gv + ' đang dạy AI lớp ' + x;
+    }
+  }
+  let phong = 0;
+  for (const [x, X] of Object.entries(lich.lop)) {
+    if ((xep[x] || []).includes(k)) phong++;
+    else if (cfg.chungTin && X.o[k] && /^tin/i.test(X.o[k].mon)) phong++;
+  }
+  if (phong >= cfg.soPhong) return 'Phòng máy đã có lớp học';
+  return '';
+}
+
+/* ---------- Vẽ ---------- */
+function veCaiDat() {
+  cfg.tong = cfg.tong || 12; $('#tongTiet').value = cfg.tong;
+  $('#soTiet').value = cfg.soTiet; $('#soPhong').value = cfg.soPhong; $('#gvMacDinh').value = cfg.gv; $('#chungTin').checked = cfg.chungTin;
+  const lops = Object.keys(lich.lop).sort((a, b) => soLop(a).localeCompare(soLop(b)));
+  $('#goLop').value = dsAI().join(', ');
+  $('#dsLop').innerHTML = lops.map(l => {
+    const c = l in cfg.lop;
+    return `<label class="lop${c ? ' chon' : ''}"><input type="checkbox" data-l="${l}"${c ? ' checked' : ''}>${l}</label>`;
+  }).join('');
+}
+function veTab() {
+  const ds = dsAI();
+  if (!ds.includes(lopDang)) lopDang = ds[0] || null;
+  $('#tabLop').innerHTML = ds.map(l => {
+    const n = (xep[l] || []).length;
+    return `<button class="tab" data-tab="${l}" aria-pressed="${l === lopDang}">${l} · ${n}/${cfg.soTiet}</button>`;
+  }).join('') || '<span class="tt">Thầy đánh dấu ít nhất một lớp ở bước 2.</span>';
+}
+function veLuoi() {
+  if (!lopDang) { $('#luoi').innerHTML = ''; $('#ttLop').textContent = ''; return; }
+  const l = lopDang, L = lich.lop[l], b = buoiTrai(l), n = lich.tiet[b] || 5;
+  $('#ttLop').innerHTML = `Lớp <b>${l}</b> học chính khóa buổi ${TEN_BUOI[L.chinh] || '?'}, nên tiết AI xếp vào <b>buổi ${TEN_BUOI[b]}</b>. Giáo viên: <b>${esc(cfg.lop[l] || 'chưa ghi')}</b>.`;
+  let h = '<table><thead><tr><th scope="col">Tiết</th>' + lich.ngay.map(d => `<th scope="col">Thứ ${d}</th>`).join('') + '</tr></thead><tbody>';
+  for (let t = 1; t <= n; t++) {
+    const gio = (lich.gioBuoi || {})[b + t];
+    h += `<tr><th scope="row">${t}${gio ? `<br><small class="tt">${esc(gio)}</small>` : ''}</th>`;
+    for (const d of lich.ngay) {
+      const k = d + '|' + b + '|' + t, o = L.o[k];
+      if (o) { h += `<td><span class="o cu">${esc(o.mon)}<small>${esc(o.gv)}</small></span></td>`; continue; }
+      if ((xep[l] || []).includes(k)) { h += `<td><button class="o ai" data-k="${k}" aria-label="Bỏ tiết AI thứ ${d} tiết ${t}">AI<small>${esc(cfg.lop[l] || '')}</small></button></td>`; continue; }
+      const ly = lyDo(l, k, true), du = (xep[l] || []).length >= cfg.soTiet;
+      if (!ly && du) { h += `<td><button class="o trong" data-k="${k}" data-doi="1" aria-label="Chuyển tiết AI sang thứ ${d} tiết ${t}">Chuyển AI vào đây</button></td>`; continue; }
+      h += ly ? `<td><span class="o cam">${esc(ly)}</span></td>` : `<td><button class="o trong" data-k="${k}" aria-label="Đặt tiết AI thứ ${d} tiết ${t}">+ Đặt AI</button></td>`;
+    }
+    h += '</tr>';
+  }
+  h += '<tr class="tong"><th scope="row">Cả ngày</th>' + lich.ngay.map(d => { const s = tietNgay(l, d); return `<td class="${s > 7 ? 'vuot' : ''}">${s}/7 tiết</td>`; }).join('') + '</tr></tbody></table>';
+  $('#luoi').innerHTML = h;
+}
+function veTuan() {
+  const tuan = Math.ceil((cfg.tong || 12) / cfg.soTiet);
+  $('#soTuan').textContent = `Mỗi lớp học ${cfg.tong || 12} tiết, ${cfg.soTiet} tiết/tuần, nên học trong ${tuan} tuần. Thời khóa biểu xếp ở đây dùng lặp lại cho ${tuan} tuần đó.`;
+}
+function veTongHop() {
+  veTuan();
+  const ds = dsAI();
+  const daXep = ds.reduce((s, l) => s + (xep[l] || []).length, 0);
+  $('#tdIn').textContent = 'Thời khóa biểu trái buổi môn AI' + (cfg.gv ? ' – ' + cfg.gv : '');
+  $('#ttIn').textContent = `Mỗi tuần ${daXep}/${ds.length * cfg.soTiet} tiết · học ${Math.ceil((cfg.tong || 12) / cfg.soTiet)} tuần (${cfg.tong || 12} tiết/lớp) · ${ds.length} lớp · Thời khóa biểu gốc: ${lich.ten || ''}`;
+  let h = '';
+  for (const b of ['S', 'C']) {
+    const lb = ds.filter(l => buoiTrai(l) === b);
+    if (!lb.length) continue;
+    h += `<h3 style="margin:14px 0 8px">Buổi ${TEN_BUOI[b]}</h3><table><thead><tr><th scope="col">Thứ</th><th scope="col">Tiết</th>${lb.map(l => `<th scope="col">${l}</th>`).join('')}</tr></thead><tbody>`;
+    for (const d of lich.ngay) for (let t = 1; t <= (lich.tiet[b] || 5); t++) {
+      const k = d + '|' + b + '|' + t;
+      h += `<tr>${t === 1 ? `<th scope="row" rowspan="${lich.tiet[b] || 5}">${d}</th>` : ''}<td>${t}</td>` + lb.map(l => {
+        if ((xep[l] || []).includes(k)) return `<td style="background:var(--ai);color:#fff;font-weight:800">AI<br><small>${esc(cfg.lop[l] || '')}</small></td>`;
+        const o = lich.lop[l].o[k];
+        return o ? `<td class="tt">${esc(o.mon)}<br><small>${esc(o.gv)}</small></td>` : '<td></td>';
+      }).join('') + '</tr>';
+    }
+    h += '</tbody></table>';
+  }
+  $('#tongHop').innerHTML = h;
+}
+function veHet() {
+  if (!lich) return;
+  $('#ttTep').textContent = `Đang dùng: ${lich.ten} (đọc lúc ${lich.luc}) · ${Object.keys(lich.lop).length} lớp. Có thời khóa biểu mới thì tải lên lại, tiết AI đã đặt vẫn giữ.`;
+  ['#khuCaiDat', '#khuXep', '#in'].forEach(s => $(s).classList.remove('an'));
+  veCaiDat(); veTab(); veLuoi(); veTongHop();
+}
+const veLai = () => { luu(); veTab(); veLuoi(); veTongHop(); };
+
+/* ---------- Thao tác ---------- */
+$('#khuCaiDat').addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset.l) { if (t.checked) cfg.lop[t.dataset.l] = cfg.gv; else { delete cfg.lop[t.dataset.l]; delete xep[t.dataset.l]; } luu(); veCaiDat(); veLai(); return; }
+  if (t.id === 'goLop') {
+    const muon = [...new Set((t.value.toUpperCase().match(/\d+\s*A\s*\d+/g) || []).map(x => x.replace(/\s/g, '')))];
+    const sai = muon.filter(l => !lich.lop[l]);
+    for (const l of Object.keys(cfg.lop)) if (!muon.includes(l)) { delete cfg.lop[l]; delete xep[l]; }
+    for (const l of muon) if (lich.lop[l]) cfg.lop[l] = cfg.gv;
+    if (sai.length) bao('Thời khóa biểu không có lớp: ' + sai.join(', '));
+    luu(); veCaiDat(); veLai(); return;
+  }
+  if (t.id === 'soTiet') { cfg.soTiet = Math.max(1, +t.value || 1); for (const l in xep) xep[l] = xep[l].slice(0, cfg.soTiet); }
+  if (t.id === 'tongTiet') cfg.tong = Math.max(1, +t.value || 12);
+  if (t.id === 'soPhong') cfg.soPhong = Math.max(1, +t.value || 1);
+  if (t.id === 'gvMacDinh') { cfg.gv = chuan(t.value); for (const l in cfg.lop) cfg.lop[l] = cfg.gv; }
+  if (t.id === 'chungTin') cfg.chungTin = t.checked;
+  veLai();
+});
+$('#tabLop').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) { lopDang = b.dataset.tab; veTab(); veLuoi(); } });
+$('#luoi').addEventListener('click', e => {
+  const b = e.target.closest('button[data-k]'); if (!b) return;
+  const k = b.dataset.k, ds = xep[lopDang] = xep[lopDang] || [];
+  if (ds.includes(k)) { ds.splice(ds.indexOf(k), 1); bao('Đã bỏ tiết AI.'); }
+  else if (b.dataset.doi) { const ly = lyDo(lopDang, k, true); if (ly) { bao(ly); return; } ds.shift(); ds.push(k); const [d, , t] = k.split('|'); bao(`Đã chuyển AI lớp ${lopDang} sang thứ ${d}, tiết ${t}.`); }
+  else { const ly = lyDo(lopDang, k); if (ly) { bao(ly); return; } ds.push(k); const [d, , t] = k.split('|'); bao(`Đã đặt AI lớp ${lopDang}: thứ ${d}, tiết ${t}.`); }
+  veLai();
+});
+$('#xoaLop').addEventListener('click', () => { if (lopDang) { delete xep[lopDang]; veLai(); bao('Đã bỏ tiết AI lớp ' + lopDang + '.'); } });
+$('#xoaHet').addEventListener('click', () => { if (confirm('Bỏ hết tiết AI đã đặt của mọi lớp?')) { xep = {}; veLai(); } });
+$('#tuXep').addEventListener('click', () => {
+  const thieu = [];
+  for (const l of dsAI()) {
+    const ds = xep[l] = xep[l] || [], b = buoiTrai(l);
+    while (ds.length < cfg.soTiet) {
+      const oThu = [];
+      for (const d of lich.ngay) for (let t = 1; t <= (lich.tiet[b] || 5); t++) {
+        const k = d + '|' + b + '|' + t;
+        if (lyDo(l, k)) continue;
+        const cungNgay = ds.some(x => x.startsWith(d + '|')) ? 10 : 0;
+        oThu.push([cungNgay + tietNgay(l, d) * 0.5 + (t === 1 ? 0.3 : 0), k]);
+      }
+      if (!oThu.length) { thieu.push(l); break; }
+      oThu.sort((a, b) => a[0] - b[0]); ds.push(oThu[0][1]);
+    }
+  }
+  veLai();
+  $('#baoXep').innerHTML = thieu.length ? `<p class="bao">Không còn ô hợp lệ cho lớp: ${thieu.join(', ')}. Thầy thử tăng số phòng máy hoặc đổi giáo viên.</p>` : '';
+  bao(thieu.length ? 'Đã xếp xong, còn ' + thieu.length + ' lớp thiếu tiết.' : 'Đã tự xếp xong tất cả lớp.');
+});
+$('#taiExcel').addEventListener('click', () => {
+  const ds = dsAI(), wb = XLSX.utils.book_new();
+  for (const b of ['S', 'C']) {
+    const lb = ds.filter(l => buoiTrai(l) === b); if (!lb.length) continue;
+    const aoa = [['TRƯỜNG TH&THCS ĐA PHƯỚC'], ['THỜI KHÓA BIỂU TRÁI BUỔI MÔN GIÁO DỤC AI – BUỔI ' + TEN_BUOI[b].toUpperCase()], ['Giáo viên: ' + (cfg.gv || '') + ' · Mỗi lớp ' + (cfg.tong || 12) + ' tiết, ' + cfg.soTiet + ' tiết/tuần, học ' + Math.ceil((cfg.tong || 12) / cfg.soTiet) + ' tuần'], [], ['Thứ', 'Tiết', 'Thời gian', ...lb]];
+    for (const d of lich.ngay) for (let t = 1; t <= (lich.tiet[b] || 5); t++) {
+      const k = d + '|' + b + '|' + t;
+      aoa.push([t === 1 ? d : '', t, (lich.gioBuoi || {})[b + t] || '', ...lb.map(l => (xep[l] || []).includes(k) ? 'AI – ' + (cfg.lop[l] || '') : (lich.lop[l].o[k] ? lich.lop[l].o[k].mon + ' – ' + lich.lop[l].o[k].gv : ''))]);
+    }
+    const ws = XLSX.utils.aoa_to_sheet(aoa); ws['!cols'] = [{wch:6}, {wch:5}, {wch:14}, ...lb.map(() => ({wch:14}))];
+    XLSX.utils.book_append_sheet(wb, ws, 'Buổi ' + TEN_BUOI[b]);
+  }
+  if (!wb.SheetNames.length) { bao('Chưa có lớp nào để xuất.'); return; }
+  XLSX.writeFile(wb, 'TKB trai buoi mon AI' + (cfg.gv ? ' - ' + cfg.gv : '') + '.xlsx');
+});
+veHet();
+</script>
+</body>
+</html>
