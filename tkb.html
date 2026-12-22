@@ -282,7 +282,7 @@ function lyDo(l, k, boQuaDu) {
 }
 
 const ngayDung = () => lich.ngay.filter(d => d !== 'Bảy');
-for (const l in xep) xep[l] = xep[l].filter(k => !k.startsWith('Bảy|')); delete cfg.thuBay;
+for (const l in xep) xep[l] = xep[l].filter(k => !k.startsWith('Bảy|') && +k.split('|')[2] >= 2 && +k.split('|')[2] <= 4); delete cfg.thuBay;
 const lienNhau = () => cfg.lien && cfg.soTiet >= 2;
 const khoi = (k, n) => { const [d, b, t] = k.split('|'); return lienNhau() ? [k, d + '|' + b + '|' + (+t + 1)] : [k]; };
 function thu(l, keys, bo = []) {
