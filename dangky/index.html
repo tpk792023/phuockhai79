@@ -122,7 +122,7 @@
 </style>
 </head>
 <body>
-<div class="run"><span>Thầy cô đăng ký tên sáng kiến kinh nghiệm nhập vào đường line đến hết ngày 27/01/2027</span></div>
+<div class="run" id="run"><span>Thầy cô đăng ký tên sáng kiến kinh nghiệm nhập vào đường line đến hết ngày 27/01/2027</span></div>
 <header class="top">
   <div class="wrap" id="topWrap">
     <div class="org">
@@ -230,8 +230,9 @@
 </main>
 
 <script>
-  // true = het han dang ky; false = dang mo
-  var HET_HAN = false;
+  // Tu dong khoa bieu mau khi den gio nay (gio Viet Nam). Muon gia han thi doi ngay.
+  var HAN_CUOI = new Date("2027-01-28T00:00:00+07:00").getTime();
+  var HET_HAN = Date.now() >= HAN_CUOI;
   // Dan link /exec cua Apps Script vao day. De trong = trang hien nut mo Google Trang tinh.
   var API_URL = "https://script.google.com/macros/s/AKfycbw-iEa0fDfEagCfuwynO23MMP09RjhMsqXAYjWbXLOVGhH6NnsOA9orfVGUPfBXeq70/exec";
   var SHEET = "https://docs.google.com/spreadsheets/d/1ati3cJqo5xiis9WRXoY-wisfWPWEqS2Xs8I0lR1k5a0";
@@ -270,6 +271,8 @@
 
   $("f").addEventListener("submit", function (e) {
     e.preventDefault();
+    HET_HAN = Date.now() >= HAN_CUOI;
+    if (HET_HAN) { route(); window.scrollTo(0, 0); return; }
     var msg = $("msg"), d = {}; msg.className = "msg";
     for (var i = 0; i < CAN.length; i++) {
       var k = CAN[i][0]; d[k] = val(k);
@@ -295,6 +298,7 @@
   var DATA = [];
   function route() {
     var noi = !!API_URL, admin = noi && location.hash === "#quanly";
+    vis("run", !HET_HAN);
     vis("closedView", !admin && HET_HAN);
     vis("sheetView", !admin && !HET_HAN && !noi);
     vis("formView", !admin && !HET_HAN && noi);
