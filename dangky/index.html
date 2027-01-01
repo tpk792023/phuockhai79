@@ -158,7 +158,7 @@
   </section>
 
   <section id="formView" class="hidden">
-    <form class="card" id="f" novalidate>
+    <form class="card" id="f" novalidate autocomplete="off">
       <h2 class="card-title">Người viết sáng kiến</h2>
       <div class="row2 first">
         <div><label for="ob">Ông/Bà <span class="req">*</span></label>
@@ -283,12 +283,12 @@
     api("dangKy", [d]).then(function (r) {
       $("doneTitle").textContent = r.capNhat ? "Đã cập nhật sáng kiến" : "Đăng ký thành công";
       $("doneText").textContent = d.ob + " " + d.ten + ", số thứ tự " + r.tt + " trong danh sách.";
+      $("f").reset(); fillLv();
       vis("formView", false); vis("doneView", true); window.scrollTo(0, 0);
     }).catch(function (err) { show(msg, "Chưa gửi được: " + err.message + " Vui lòng thử lại."); })
       .then(function () { btn.disabled = false; btn.textContent = "Gửi đăng ký"; });
   });
   $("again").addEventListener("click", function () {
-    ["sk", "tt", "hq"].forEach(function (k) { $(k).value = ""; }); $("tinh").checked = false;
     vis("doneView", false); vis("formView", true); loadCount();
   });
   function loadCount() {
@@ -306,6 +306,7 @@
     $("mainWrap").classList.toggle("wide", admin); $("topWrap").classList.toggle("wide", admin);
     vis("toggle", noi); $("toggle").textContent = admin ? "← Về trang đăng ký" : "Quản lý danh sách";
     if (noi && !admin && !HET_HAN) loadCount();
+    if (admin && $("ma").value.trim()) loadList();
   }
   $("toggle").addEventListener("click", function (e) { e.preventDefault(); location.hash = location.hash === "#quanly" ? "" : "quanly"; });
   window.addEventListener("hashchange", route);
