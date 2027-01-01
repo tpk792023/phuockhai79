@@ -114,9 +114,15 @@
   .tools .btnlink { margin: 0; padding: 13px 18px; }
   button:focus-visible, a:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
   td.w { min-width: 220px; }
+  .run { overflow: hidden; background: var(--gold); color: #3a1206; font-weight: 700; font-size: 17px; }
+  .run span { display: inline-block; white-space: nowrap; padding: 8px 0 8px 100vw; animation: run 20s linear infinite; }
+  .run:hover span { animation-play-state: paused; }
+  @keyframes run { to { transform: translateX(-100%); } }
+  @media (prefers-reduced-motion: reduce) { .run span { animation: none; display: block; white-space: normal; padding: 8px 16px; text-align: center; } }
 </style>
 </head>
 <body>
+<div class="run"><span>Thầy cô đăng ký tên sáng kiến kinh nghiệm nhập vào đường line đến hết ngày 27/01/2027</span></div>
 <header class="top">
   <div class="wrap" id="topWrap">
     <div class="org">
